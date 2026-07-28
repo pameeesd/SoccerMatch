@@ -56,6 +56,12 @@ import {
   NewsCardCompact,
   NewsSection,
   MatchSection,
+  // lists & profile
+  SettingsSection,
+  SettingsItem,
+  ToggleItem,
+  DangerAction,
+  ProfileSummaryCard,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -110,6 +116,7 @@ export default function DsScreen() {
           {tab === 3 && <CompositesTab />}
           {tab === 4 && <NavigationTab />}
           {tab === 5 && <HomeComponentsTab />}
+          {tab === 6 && <ListsComponentsTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -687,6 +694,52 @@ function HomeComponentsTab() {
 
       <Section title="MatchSection">
         <MatchSection title="Partidos de hoy" matches={MOCK_DS_MATCHES} />
+      </Section>
+    </>
+  );
+}
+
+/* ======================================================= Componentes Listas == */
+
+function ListsComponentsTab() {
+  const [pushNotif, setPushNotif] = useState(true);
+  const [emailNotif, setEmailNotif] = useState(false);
+
+  return (
+    <>
+      <Section title="ProfileSummaryCard">
+        <ProfileSummaryCard name="Pamela Salas" role="Jugador" />
+      </Section>
+
+      <Section title="SettingsSection & SettingsItem">
+        <SettingsSection title="Cuenta">
+          <SettingsItem icon="user" title="Editar perfil" />
+          <SettingsItem icon="trophy" title="Administrar plan" />
+          <SettingsItem icon="lock" title="Privacidad y seguridad" />
+          <SettingsItem icon="star" title="Favoritos" showDivider={false} />
+        </SettingsSection>
+      </Section>
+
+      <Section title="ToggleItem">
+        <SettingsSection title="Notificaciones">
+          <ToggleItem
+            icon="bell"
+            title="Notificaciones push"
+            value={pushNotif}
+            onChange={setPushNotif}
+          />
+          <ToggleItem
+            icon="info-circle"
+            title="Resúmenes por correo"
+            value={emailNotif}
+            onChange={setEmailNotif}
+            showDivider={false}
+          />
+        </SettingsSection>
+      </Section>
+
+      <Section title="DangerAction">
+        <DangerAction label="Cerrar sesión" />
       </Section>
     </>
   );
