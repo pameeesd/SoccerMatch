@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Image, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Screen } from '@/components/layout/Screen';
@@ -9,6 +9,9 @@ import { Text } from '@/components/ui/Text';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { theme } from '@/theme';
+
+import LogoBall from '../../../assets/brand/logo-ball.svg';
+import LogoWordmark from '../../../assets/brand/logo-wordmark.svg';
 
 export function LoginScreen() {
   const router = useRouter();
@@ -35,13 +38,10 @@ export function LoginScreen() {
           showsVerticalScrollIndicator={false}
         >
           <PageContainer style={styles.container}>
-            {/* Logo de SoccerMatch */}
+            {/* Branding Oficial de SoccerMatch (SVGs) */}
             <View style={styles.logoWrap}>
-              <Image
-                source={require('../../../assets/images/logo-soccermatch.png')}
-                style={styles.logo}
-                resizeMode="contain"
-              />
+              <LogoBall width={80} height={80} />
+              <LogoWordmark width={140} height={32} />
             </View>
 
             {/* Títulos */}
@@ -114,11 +114,9 @@ const styles = StyleSheet.create({
   },
   logoWrap: {
     alignItems: 'center',
+    justifyContent: 'center',
     marginVertical: theme.spacing[2],
-  },
-  logo: {
-    width: 100,
-    height: 100,
+    gap: theme.spacing[2],
   },
   headerText: {
     gap: 4,
