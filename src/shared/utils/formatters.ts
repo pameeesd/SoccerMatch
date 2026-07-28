@@ -21,11 +21,3 @@ export function formatRUT(rut: string): string {
   const formattedBody = body.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   return `${formattedBody}-${dv}`;
 }
-
-/**
- * Capitaliza la primera letra de un texto
- */
-export function capitalize(str: string): string {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
