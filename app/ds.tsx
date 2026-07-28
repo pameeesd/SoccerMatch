@@ -62,6 +62,12 @@ import {
   ToggleItem,
   DangerAction,
   ProfileSummaryCard,
+  PlayerProfileHeader,
+  PerformanceChartCard,
+  StatCard,
+  StatsGrid,
+  RecentMatchesSection,
+  ProfileClubCard,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -117,6 +123,7 @@ export default function DsScreen() {
           {tab === 4 && <NavigationTab />}
           {tab === 5 && <HomeComponentsTab />}
           {tab === 6 && <ListsComponentsTab />}
+          {tab === 7 && <ProfileComponentsTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -740,6 +747,56 @@ function ListsComponentsTab() {
 
       <Section title="DangerAction">
         <DangerAction label="Cerrar sesión" />
+      </Section>
+    </>
+  );
+}
+
+/* ======================================================= Componentes Perfil == */
+
+const MOCK_DS_STATS = [
+  { value: 'PRO', label: 'Nivel', icon: 'star' as const },
+  { prefix: '#', value: '13', label: 'Ranking', icon: 'trophy' as const },
+  { value: '13', label: 'Goles', icon: 'ball-football' as const },
+  { value: '23', label: 'Partidos', icon: 'chart-bar' as const },
+];
+
+function ProfileComponentsTab() {
+  return (
+    <>
+      <Section title="PlayerProfileHeader">
+        <PlayerProfileHeader
+          name="Gabriel Salazar"
+          position="Delantero · DC"
+          friends={124}
+        />
+      </Section>
+
+      <Section title="PerformanceChartCard">
+        <PerformanceChartCard title="Evolución" year={2025} month="Enero" />
+      </Section>
+
+      <Section title="StatCard & StatsGrid">
+        <StatsGrid stats={MOCK_DS_STATS} />
+      </Section>
+
+      <Section title="ProfileClubCard (Mi clan & Mi equipo)">
+        <Specimen label="Mi clan (Borde dorado)">
+          <ProfileClubCard
+            title="Los Galácticos"
+            subtitle="ID: #CLN88 · 26 miembros"
+            ranking="#15"
+            borderAccent="gold"
+          />
+        </Specimen>
+        <Specimen label="Mi equipo (Borde azul)">
+          <ProfileClubCard
+            title="Colo Colo"
+            subtitle="Primera División · Liga Primera"
+            ranking="#14"
+            borderAccent="blue"
+          />
+        </Specimen>
       </Section>
     </>
   );

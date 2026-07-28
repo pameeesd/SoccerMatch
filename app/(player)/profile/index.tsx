@@ -1,5 +1,5 @@
-import { SettingsScreen } from '@/screens/player/SettingsScreen';
+import { ProfileScreen } from '@/screens/player/ProfileScreen';
 
 export default function Route() {
-  return <SettingsScreen />;
+  return <ProfileScreen />;
 }
