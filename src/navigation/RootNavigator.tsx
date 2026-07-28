@@ -2,7 +2,6 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './types';
-import { SplashScreen } from '../screens/SplashScreen';
 import { AuthNavigator } from './AuthNavigator';
 import { PlayerNavigator } from './PlayerNavigator';
 import { CoachNavigator } from './CoachNavigator';
@@ -16,17 +15,6 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator = () => {
   const { role, isAuthenticated } = useAuth();
-
-  const getMainScreen = () => {
-    if (!isAuthenticated && role === 'guest') return <Stack.Screen name="GuestMain" component={GuestNavigator} />;
-    switch (role) {
-      case 'player': return <Stack.Screen name="PlayerMain" component={PlayerNavigator} />;
-      case 'coach': return <Stack.Screen name="CoachMain" component={CoachNavigator} />;
-      case 'venue': return <Stack.Screen name="VenueMain" component={VenueNavigator} />;
-      case 'organization': return <Stack.Screen name="OrgMain" component={OrgNavigator} />;
-      default: return <Stack.Screen name="GuestMain" component={GuestNavigator} />;
-    }
-  };
 
   return (
     <NavigationContainer
@@ -43,9 +31,17 @@ export const RootNavigator = () => {
       }}
     >
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Splash" component={SplashScreen} />
-        <Stack.Screen name="Auth" component={AuthNavigator} />
-        {getMainScreen()}
+        {!isAuthenticated && role !== 'guest' ? (
+          <Stack.Screen name="Auth" component={AuthNavigator} />
+        ) : (
+          <>
+            {role === 'player' && <Stack.Screen name="PlayerMain" component={PlayerNavigator} />}
+            {role === 'coach' && <Stack.Screen name="CoachMain" component={CoachNavigator} />}
+            {role === 'venue' && <Stack.Screen name="VenueMain" component={VenueNavigator} />}
+            {role === 'organization' && <Stack.Screen name="OrgMain" component={OrgNavigator} />}
+            {role === 'guest' && <Stack.Screen name="GuestMain" component={GuestNavigator} />}
+          </>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
