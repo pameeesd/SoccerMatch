@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useSessionStore } from '@/stores/session.store';
 import { roleToRoute } from '@/navigation/roleToRoute';
-import { login as loginApi } from '../api/auth.api';
+import { authRepository } from '../api/auth.api';
+import type { Role } from '@/types';
 
 function friendly(e: unknown): string {
   const msg = e instanceof Error ? e.message : '';
@@ -27,9 +28,10 @@ export function useLogin() {
       setLoading(true);
       setError(null);
       try {
-        const { token, user, role } = await loginApi(email, password);
+        const { token, user, role } = await authRepository.login({ email, password });
         setSession({ token, user, role });
-        router.replace(roleToRoute[role] as never);
+        const targetRoute = roleToRoute[role as Role] ?? '/(public)/welcome';
+        router.replace(targetRoute as never);
       } catch (e) {
         setError(friendly(e));
       } finally {

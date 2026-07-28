@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, type ViewProps, type ViewStyle } from 'react-native';
+import { View, StyleSheet, type ViewProps, type ViewStyle, type StyleProp } from 'react-native';
 import { theme } from '@/theme';
 
 type Props = ViewProps & {
@@ -8,7 +8,7 @@ type Props = ViewProps & {
   /** Padding por token. Default 4 (16dp). */
   p?: keyof typeof theme.spacing;
   bordered?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 };
 
 /** Card — superficie base (Tier 1). Fondo por token + radio lg. */
