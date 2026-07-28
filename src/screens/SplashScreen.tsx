@@ -1,39 +1,57 @@
-import React, { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { theme } from '../theme/theme';
+import React, { useCallback } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSplashNavigation } from '@/animations/splash.animation';
+import { SplashBackground } from '@/components/splash/SplashBackground';
+import { SplashBall } from '@/components/splash/SplashBall';
+import { SplashLogo } from '@/components/splash/SplashLogo';
 
-export const SplashScreen = ({ navigation }: any) => {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigation.replace('Auth');
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, [navigation]);
+/**
+ * SplashScreen (Componente de Presentación)
+ * -------------------------------------------------------------------------
+ * No contiene lógica de animación ni temporizadores directos.
+ * Únicamente renderiza el árbol visual centrado y delega la navegación a
+ * useSplashNavigation.
+ */
+export function SplashScreen() {
+  const router = useRouter();
+
+  const handleNavigate = useCallback(() => {
+    router.replace('/guest');
+  }, [router]);
+
+  useSplashNavigation(handleNavigate);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>SOCCER<Text style={{ color: theme.colors.brand.primary }}>MATCH</Text></Text>
-      <Text style={styles.subtitle}>Plataforma Digital de Fútbol</Text>
+      {/* Capa 1: Fondo estático radial hero */}
+      <SplashBackground />
+
+      {/* Capa 2 y 3: Pelota animada y Logo centrados */}
+      <View style={styles.centerContent}>
+        <SplashBall />
+        <View style={styles.logoSpacer}>
+          <SplashLogo />
+        </View>
+      </View>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.bg.canvas,
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#1A1D1C',
   },
-  title: {
-    fontSize: 36,
-    fontWeight: '900',
-    color: theme.colors.text.primary,
-    letterSpacing: 2,
+  centerContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  subtitle: {
-    fontSize: 14,
-    color: theme.colors.text.secondary,
-    marginTop: theme.spacing[2],
+  logoSpacer: {
+    marginTop: 20,
   },
 });
+
+export default SplashScreen;

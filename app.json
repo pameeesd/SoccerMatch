@@ -1,21 +1,47 @@
 {
   "expo": {
     "name": "SoccerMatch",
-    "slug": "soccermatch-app",
-    "version": "1.0.0",
+    "slug": "soccermatch",
+    "scheme": "soccermatch",
+    "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": false,
+    "icon": "./assets/images/icon.png",
     "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
       "backgroundColor": "#1A1D1C"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "cl.soccermatch.app"
     },
     "android": {
+      "package": "cl.soccermatch.app",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1A1D1C"
       }
-    }
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiUrl": "https://soccermatch-api.onrender.com",
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "539f38c6-f5a6-4d06-bcf2-dd0cb0b8f63f"
+      }
+    },
+    "owner": "pameeesd"
   }
 }

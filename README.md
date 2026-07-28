@@ -1,107 +1,191 @@
-# SoccerMatch Mobile App ⚽📱
+# SoccerMatch — App (React Native + Expo)
 
-> **Estándar PEP (Persevera Engineering Playbook) — Nivel 4 Compliant**
+Estructura inicial de carpetas, módulos y componentes del frontend de SoccerMatch.
+App dark-mode de métricas de fútbol amateur para Chile. Stack: **React Native +
+Expo (TypeScript)**, **Expo Router** (navegación file-based), **Figma como fuente de
+verdad** del Design System.
 
----
+> Este repo es el **andamiaje**: la arquitectura, los tokens, los componentes base
+> (Tier 1), el árbol de navegación de los 5 roles y un feature de ejemplo
+> (`matches`) ya funcionando contra datos mock. El resto de pantallas existen como
+> placeholders que compilan y se reemplazan feature por feature.
 
-## 1. Descripción
-**SoccerMatch** es una plataforma móvil multiplataforma (iOS y Android) diseñada para conectar a la comunidad del fútbol amateur e institucional. Permite la reserva de canchas, la organización de pichangas, el seguimiento de estadísticas individuales (estilo EA FC / FIFA), y la gestión completa de torneos, planteles y sedes deportivas.
-
----
-
-## 2. Objetivos
-- Digitalizar y simplificar la reserva de canchas y la organización de partidos de fútbol.
-- Proporcionar una experiencia personalizada e independiente para 5 perfiles de usuario (`player`, `coach`, `venue`, `organization`, `guest`).
-- Ofrecer observabilidad de rendimiento individual con tarjetas interactivas de jugador (`FutCard`).
-- Mantener una fidelidad visual del 100% con el Design System de Figma en modo oscuro.
-
----
-
-## 3. Tecnologías
-- **Framework Móvil:** React Native 0.74 + Expo 51 + TypeScript 5.3
-- **Navegación:** React Navigation v6 (Stack Navigator + Bottom Tabs Navigator)
-- **Gestión de Estado & Caché:** Zustand + TanStack React Query + AuthContext
-- **Cliente HTTP:** Axios con Interceptores JWT (`https://soccermaster-api.onrender.com`)
-- **Estilos & UI:** StyleSheet modularizado con Tokens de Diseño Figma (`#07BB65` Verde Neón)
-- **DevOps & CI:** Docker, Docker Compose y GitHub Actions
+> **Convención de nombres:** carpetas, rutas e identificadores de código en
+> **inglés**. El texto visible de UI (títulos, labels) va en **español** porque la
+> app es para usuarios chilenos.
 
 ---
 
-## 4. Arquitectura
+## 1. Puesta en marcha (Luis)
 
-```text
-SoccerMatch/
-├── .github/             # Workflows de CI/CD e Issue/PR Templates
-├── docs/                # Documentación técnica (ARCHITECTURE.md, DEPLOYMENT.md)
-├── tests/               # Pruebas automatizadas con Jest
-├── scripts/             # Scripts de compilación y automatización
-├── assets/              # Recursos gráficos y logotipos SVG
-├── docker/              # Dockerfile y docker-compose.yml
-├── src/
-│   ├── api/             # Cliente Axios y mapeo de endpoints REST
-│   ├── components/      # Biblioteca de componentes UI Dark Mode (#2B2F2E & #07BB65)
-│   ├── config/          # Variables de entorno y constantes globales
-│   ├── data/            # Contexto de autenticación y almacenamiento seguro
-│   ├── hooks/           # Custom React hooks
-│   ├── navigation/      # Router modular por roles
-│   ├── screens/         # Pantallas organizadas por rol de negocio
-│   ├── theme/           # Tokens de diseño Figma (Colors, Typography, Spacing, Radius)
-│   └── types/           # Interfaces estrictas TypeScript
-├── .gitignore
-├── LICENSE
-├── README.md
-└── CHANGELOG.md
+Este paquete **no incluye `node_modules` ni el binario nativo**. Se monta sobre un
+proyecto Expo limpio para que las versiones las fije el SDK:
+
+```bash
+# 1. Crear el proyecto base (o usar este como carpeta destino)
+npx create-expo-app@latest soccermatch-app --template blank-typescript
+
+# 2. Copiar encima el contenido de este zip (app/, src/, assets/, configs)
+
+# 3. Instalar dependencias con las versiones que Expo recomienda
+npx expo install expo-router expo-font expo-splash-screen expo-status-bar expo-constants \
+  react-native-safe-area-context react-native-screens \
+  @expo-google-fonts/inter @expo/vector-icons \
+  @tanstack/react-query zustand @react-native-async-storage/async-storage
+
+# (opcional, para el render del FutCard / efectos avanzados)
+npx expo install @shopify/react-native-skia
+
+# 4. Levantar
+npx expo start
 ```
 
----
-
-## 5. Instalación
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/Pamel-Dev/SoccerMatch.git
-   cd SoccerMatch
-   ```
-
-2. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
-
-3. **Iniciar en entorno de desarrollo con Expo:**
-   ```bash
-   npx expo start
-   ```
-
-4. **Ejecutar chequeo de tipos estricto:**
-   ```bash
-   npm run lint
-   ```
+`package.json` lista las dependencias **como referencia** (sin versiones fijas a
+propósito); `npx expo install` resuelve las compatibles con el SDK.
 
 ---
 
-## 6. Capturas
+## 2. Convenciones
 
-| Flujo de Entrada | Tarjeta FutCard | Dashboard Jugador |
-|---|---|---|
-| *Modo Oscuro Figma* | *Stats EA FC* | *Partidos Cercanos* |
-
----
-
-## 7. Roadmap
-- [x] Arquitectura de navegación de 5 roles (`v0.1.0`)
-- [x] Integración de componentes UI y tokens Figma (`v0.1.0`)
-- [x] Configuración CI/CD con GitHub Actions y Docker (`v0.1.0`)
-- [ ] Push Notifications para recordatorios de partidos (`v0.2.0`)
-- [ ] Integración de pagos con MercadoPago / Webpay (`v0.3.0`)
+- **Alias de imports:** `@/` → `src/` (en `tsconfig.json` y `babel.config.js`).
+  Siempre `import { Button } from '@/components/ui'`, nunca rutas relativas largas.
+- **Idioma:** carpetas/segmentos de ruta e identificadores en **inglés**
+  (`matches`, `profile`, `useMatches`, `MatchCard`); copy de UI en **español**.
+- **Rutas finas:** `app/` solo enruta. La lógica vive en `src/features/<f>/screens`.
+- **Texto:** siempre `<Text variant="…">`; nunca `<Text>` pelado de RN ni
+  `fontWeight` suelto (el peso va horneado en la familia Inter; ver `theme.ts`).
+- **Estilos:** todo sale de `theme` (`@/theme`). Cero colores/medidas hardcodeadas.
 
 ---
 
-## 8. Estado
-![CI](https://github.com/Pamel-Dev/SoccerMatch/workflows/CI/badge.svg)  
-**Versión Actual:** `v0.1.0` (Estado: Estável / Producción Ready)
+## 3. Estructura
+
+```
+app/                         Rutas (Expo Router). Solo navegación.
+  _layout.tsx                Carga fuentes, gate de splash, providers, FondoHero.
+  index.tsx                  Redirige según sesión/rol.
+  (auth)/                    Shell INVITADO: splash, account-type, login, register/…
+  (player)/                  Shell JUGADOR: home, matches, stats, profile
+  (coach)/                   Shell ENTRENADOR: home, matches, squad, stats, profile
+  (venue)/                   Shell SEDE (B2B): dashboard, schedule, fields, reports, settings
+  (organization)/            Shell ORGANIZACIÓN (B2B): 4 tabs; módulos por-torneo anidados en Torneos
+
+src/
+  theme/                     theme.ts — tokens 1:1 de Figma (colores, spacing, tipografía…)
+  components/
+    ui/                      Tier 1 — primitivos (Button, Input, Text, Card, Badge…)
+    composite/               Tier 2 — compuestos (MatchCard, PlayerRow, StatTile, FutCard*)
+    layout/                  FondoHero, Screen, PlaceholderScreen
+  features/                  Rebanadas verticales por dominio (ver features/README.md)
+  hooks/                     useResponsive, useSession
+  lib/                       api/ (cliente fetch), query/ (QueryClient)
+  stores/                    Zustand (session.store)
+  providers/                 AppProviders (SafeArea > Query > Session)
+  navigation/                roleToRoute (rol → shell)
+  types/                     db.ts — enums/tipos del dominio (espejo del schema)
+  constants/  utils/
+
+assets/                      fonts/, images/ (fondo-hero.png — reemplazar por @3x)
+```
+\* pendiente — ver §4.
+
+### Shells por rol
+
+Login resuelve el rol contra la DB y `roleToRoute` redirige al shell:
+
+| Rol            | Shell            | Navegación |
+|----------------|------------------|------------|
+| Invitado       | `(auth)`         | Stack (sin tabs) |
+| Jugador        | `(player)`       | Tabs: Home · Partidos · Stats · Perfil |
+| Entrenador     | `(coach)`        | Tabs: Home · Partidos · Plantel · Stats · Perfil |
+| Sede           | `(venue)`        | Tabs: Inicio · Agenda · Canchas · Reportes · Ajustes |
+| Organización   | `(organization)` | Tabs: Inicio · Torneos · Stats · Perfil (sub-pestañas dentro de cada tab) |
+
+> **Jugador y Entrenador son grupos separados** (a pedido de Pamela, para mantener
+> cada flujo ordenado). No duplican lógica: ambos montan los mismos screens de
+> `src/features/`. Un screen reutilizado recibe su ruta base por prop —
+> p. ej. `<MatchListScreen basePath="/(coach)/matches" />`.
 
 ---
 
-## 9. Licencia
-Este proyecto está bajo la Licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+## 4. Design System en código
+
+Espejo de la jerarquía de Figma:
+
+- **Tier 1 (`components/ui`)** — primitivos derivados de tokens. `Button` replica el
+  componente `742:1445` (4 variantes × 3 tamaños, Loading/Disabled booleanos).
+  `Input` usa fill semitransparente para que el FondoHero filtre por detrás.
+- **Tier 2 (`components/composite`)** — compuestos. Hoy en **v0 de andamiaje**;
+  alinear con el DS cuando se diseñen.
+- **FutCard** está como **stub**: fija el contrato de datos (NOTA 0–10, grilla de 6
+  métricas PJ/GOL/AST/%VIC/MVP/NOTA, 4 peer-ratings PUN/COM/NIV/FP, rareza). El
+  render fiel se hará con el **SVG exportado desde Affinity** (lo provee Pamela): el
+  marco/bordes/flourishes van como vector y los datos se superponen como capas RN
+  encima. `react-native-skia` queda para efectos que el SVG no cubra (glow, etc.).
+
+### Fondo
+
+`FondoHero` aplica el fondo **radial-hero** como **PNG raster estático** edge-to-edge.
+El archivo actual (`assets/images/fondo-hero.png`) es un placeholder de baja
+resolución: **reemplazar por el export @3x (~1080–1290px de ancho)** desde Figma.
+
+### Responsivo
+
+`useResponsive` implementa las 3 size classes del spec de 7 capas
+(Compact < 360 · Regular 360–430 · Expanded > 430), base de diseño 390dp. Safe areas
+explícitas centralizadas en `Screen`; fondos edge-to-edge en `FondoHero`.
+
+---
+
+## 5. Datos (mock → backend)
+
+Flujo cableado de punta a punta, hoy contra **mock**:
+
+```
+screen → hook (React Query) → api/*.api.ts (hoy mock) → [futuro] lib/api/client.ts → backend
+```
+
+Cuando exista el endpoint, se cambia el cuerpo de la función en `api/` por
+`api.get(...)`/`api.post(...)`; **firmas y hooks no cambian**. `matches` es el
+ejemplo completo (lista, detalle, crear).
+
+> **Stack de datos:** el andamiaje viene con **TanStack Query + Zustand** únicamente
+> para que compile y el flujo sea demostrable. **No es una decisión de diseño** — la
+> define el equipo técnico (Luis) junto con el backend. El reemplazo está acotado: la
+> capa `api/` es agnóstica de la herramienta de estado.
+
+---
+
+## 6. Decisiones — estado
+
+Resueltas con Pamela:
+
+1. **Entrenador = grupo propio `(coach)`** ✔ (separado de `(player)` para orden;
+   comparten features).
+4. **Nombres todo en inglés** ✔ (UI en español).
+5. **FutCard:** queda como stub; Pamela exportará el **SVG desde Affinity** (listo,
+   falta exportar) y se integra con datos superpuestos.
+
+2. **Organización en 4 tabs** ✔ (Inicio · Torneos · Stats · Perfil). Los 8 módulos
+   del inventario se agrupan dentro:
+   - **Torneos** es el hub; cada torneo abre sub-pestañas (top-tabs):
+     Tabla · Fixtures · Partidos · Equipos (todos por-torneo).
+   - **Perfil** agrupa lo administrativo: Configuración + Sedes vinculadas.
+   > Cambia respecto al `04_feature_inventory_v4` (que lista 8 tabs); conviene
+   > actualizar ese doc para reflejar la nueva navegación.
+
+Pendientes:
+
+3. **Stack de datos** — lo define Luis (no es decisión de UX). El default actual es
+   solo para que el andamiaje corra.
+
+Recordatorio menor: reemplazar `fondo-hero.png` por el export @3x.
+
+---
+
+## 7. Próximos pasos sugeridos
+
+- Sign-off de **CR-FE-01** (RN) por Luis y Gabriel, y **CR-BE-01** (Postgres) por Luis.
+- Subir Tier 2 del DS y reemplazar los `MatchCard`/`PlayerRow`/`StatTile` v0.
+- Continuar `matches` (estados de partido, eventos en tiempo real, scoring).
+- Implementar features en orden de prioridad usando `_TEMPLATE/`.

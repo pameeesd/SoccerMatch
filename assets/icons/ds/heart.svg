@@ -1,0 +1,9 @@
+<svg width="26" height="23" viewBox="0 0 26 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="26" height="23" fill="#1E1E1E"/>
+<g id="Icons">
+<rect width="1995" height="1374" transform="translate(-38 -675)" fill="#1A1D1C"/>
+<g id="icon/heart">
+<path id="Vector" d="M11.9867 3.625L13 4.9375L14.0133 3.625C15.1867 2.1025 16.92 1 19 1C22.32 1 25 3.63812 25 6.90625C25 8.12687 24.6267 9.25562 23.9867 10.1875C22.9067 11.7756 13 22 13 22C13 22 3.09333 11.7756 2.01333 10.1875C1.37333 9.25562 1 8.12687 1 6.90625C1 3.63812 3.68 1 7 1C9.08 1 10.8133 2.1025 11.9867 3.625Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="25" height="25" fill="#1E1E1E"/>
+<g id="Icons">
+<rect width="1995" height="1374" transform="translate(-38.25 -797.25)" fill="#1A1D1C"/>
+<g id="icon/info-circle">
+<g id="Group">
+<path id="Vector" d="M12.25 23.75C18.6013 23.75 23.75 18.6013 23.75 12.25C23.75 5.89873 18.6013 0.75 12.25 0.75C5.89873 0.75 0.75 5.89873 0.75 12.25C0.75 18.6013 5.89873 23.75 12.25 23.75Z" stroke="white" stroke-width="1.5"/>
+<path id="Vector_2" d="M12.25 18V11.1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+<path id="Vector_3" d="M12.25 6.50005C12.8851 6.50005 13.4 7.01492 13.4 7.65005C13.4 8.28518 12.8851 8.80005 12.25 8.80005C11.6149 8.80005 11.1 8.28518 11.1 7.65005C11.1 7.01492 11.6149 6.50005 12.25 6.50005Z" fill="white"/>
+</g>
+</g>
+</g>
+</svg>
