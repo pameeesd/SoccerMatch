@@ -44,6 +44,13 @@ import {
   FilaAnadir,
   Toast,
   ErrorState,
+  // navigation
+  BottomNavigation,
+  BottomNavigationItem,
+  TopAppBar,
+  BackButton,
+  SearchHeader,
+  type BottomTab,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -96,6 +103,7 @@ export default function DsScreen() {
           {tab === 1 && <IconsTab />}
           {tab === 2 && <ComponentsTab />}
           {tab === 3 && <CompositesTab />}
+          {tab === 4 && <NavigationTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -539,6 +547,76 @@ function CompositesTab() {
 
       <Section title="ErrorState">
         <ErrorState />
+      </Section>
+    </>
+  );
+}
+
+/* ============================================================= Navegación = */
+
+function NavigationTab() {
+  const [activeTab, setActiveTab] = useState<BottomTab>('home');
+
+  return (
+    <>
+      <Section title="BottomNavigation · 4 estados en vivo">
+        <Specimen label="Estado interactivo (cambia de tab al presionar)">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <BottomNavigation activeTab={activeTab} onChange={setActiveTab} />
+          </Card>
+        </Specimen>
+        <Specimen label="1. Home activo">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <BottomNavigation activeTab="home" />
+          </Card>
+        </Specimen>
+        <Specimen label="2. Matches activo">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <BottomNavigation activeTab="matches" />
+          </Card>
+        </Specimen>
+        <Specimen label="3. Stats activo">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <BottomNavigation activeTab="stats" />
+          </Card>
+        </Specimen>
+        <Specimen label="4. Profile activo">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <BottomNavigation activeTab="profile" />
+          </Card>
+        </Specimen>
+      </Section>
+
+      <Section title="TopAppBar · Variantes">
+        <Specimen label="Variante: Guest">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <TopAppBar variant="guest" />
+          </Card>
+        </Specimen>
+        <Specimen label="Variante: Player (Logo + Mensajes + Notificaciones)">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <TopAppBar variant="player" />
+          </Card>
+        </Specimen>
+        <Specimen label="Con título de pantalla (Ej: Detalle de Partido)">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <TopAppBar title="Detalle de Partido" showBack />
+          </Card>
+        </Specimen>
+      </Section>
+
+      <Section title="BackButton (Aislado)">
+        <Wrap>
+          <BackButton />
+        </Wrap>
+      </Section>
+
+      <Section title="SearchHeader">
+        <Specimen label="Header de búsqueda con acciones">
+          <Card p={0} style={{ overflow: 'hidden' }}>
+            <SearchHeader placeholder="Buscar partidos, equipos o jugadores..." />
+          </Card>
+        </Specimen>
       </Section>
     </>
   );

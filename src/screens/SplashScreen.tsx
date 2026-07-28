@@ -11,7 +11,7 @@ import { useSplashAnimation } from '@/animations/splash.animation';
  * -------------------------------------------------------------------------
  * Responsabilidades:
  * 1. Renderiza las 3 capas del Splash animado de SoccerMatch (estático, pelota, logo).
- * 2. Invoca la animación y delega la navegación a useSplashNavigation.
+ * 2. Invoca la animación y delega la navegación al Guard al terminar los 2400ms.
  */
 export function SplashScreen() {
   const { navigate } = useSplashNavigation();

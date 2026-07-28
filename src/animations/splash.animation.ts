@@ -51,6 +51,9 @@ export function useSplashBallAnimation() {
   const rotation = useSharedValue<number>(SplashConfig.BALL_START_ROTATION);
 
   useEffect(() => {
+    // eslint-disable-next-line no-console
+    console.log('Ball animation started');
+
     // Fase 1: Fade In (0ms -> 300ms)
     opacity.value = withTiming(1, {
       duration: SplashConfig.BALL_FADE,
@@ -108,6 +111,9 @@ export function useSplashLogoAnimation() {
   const opacity = useSharedValue(0);
 
   useEffect(() => {
+    // eslint-disable-next-line no-console
+    console.log('Logo animation started');
+
     opacity.value = withDelay(
       SplashConfig.LOGO_DELAY,
       withTiming(1, {
