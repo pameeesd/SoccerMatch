@@ -14,30 +14,34 @@ import { NewsSection } from '@/components/home/NewsSection';
 import { useHome } from '@/features/home/hooks/useHome';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
+import type { UserMode } from '@/shared/types/capabilities';
 import { theme } from '@/theme';
 
+export interface HomeScreenProps {
+  mode?: UserMode;
+}
+
 /**
- * HomeScreen (Jugador) — Pantalla Home de Jugador.
- * No implementa UI interna; únicamente compone componentes del Design System
- * y consume el hook useHome().
+ * HomeScreen — Pantalla Home principal.
+ * Soporta modo 'player' (por defecto) y modo 'guest' mediante la prop mode.
  */
-export function HomeScreen() {
+export function HomeScreen({ mode = 'player' }: HomeScreenProps) {
   const router = useRouter();
   const { dates, selectedDate, matches, news, isLoading, isError, selectDate } = useHome();
+  const isGuest = mode === 'guest';
 
   const handleTabChange = (tab: BottomTab) => {
     if (tab === 'home') return;
-    if (tab === 'matches') router.replace('/(player)/matches' as any);
-    if (tab === 'stats') router.replace('/(player)/stats' as any);
-    if (tab === 'profile') router.replace('/(player)/profile' as any);
+    const prefix = isGuest ? '/(guest)' : '/(player)';
+    router.replace(`${prefix}/${tab}` as any);
   };
 
   return (
     <Screen scroll={false}>
-      {/* 1. Header de Jugador con Logo y Acciones */}
-      <TopAppBar variant="player" />
+      {/* 1. Header según el modo */}
+      <TopAppBar variant={isGuest ? 'guest' : 'player'} />
 
-      {/* 2. Área desplazable con scroll independiente (BottomBar fija) */}
+      {/* 2. Área desplazable con scroll independiente */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}

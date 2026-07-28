@@ -6,3 +6,4 @@ export * from './home';
 export * from './lists';
 export * from './profile';
 export * from './match';
+export * from './membership';

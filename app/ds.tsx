@@ -73,6 +73,11 @@ import {
   MatchStatusBadge,
   MatchTeamRow,
   CreateMatchFAB,
+  // membership
+  MembershipCard,
+  MembershipList,
+  FeatureLockCard,
+  GuestBanner,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -130,6 +135,7 @@ export default function DsScreen() {
           {tab === 6 && <ListsComponentsTab />}
           {tab === 7 && <ProfileComponentsTab />}
           {tab === 8 && <MatchComponentsTab />}
+          {tab === 9 && <MembershipComponentsTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -851,6 +857,38 @@ function MatchComponentsTab() {
         <View style={{ height: 80, justifyContent: 'center', alignItems: 'center' }}>
           <CreateMatchFAB onPress={() => {}} />
         </View>
+      </Section>
+    </>
+  );
+}
+
+/* ================================================== Componentes Membership == */
+
+const MOCK_DS_PLANS = [
+  { id: 'player', icon: 'ball-football' as const, title: 'Jugador', description: 'Juega, crea partidos y sube de nivel', badge: 'POPULAR' },
+  { id: 'coach', icon: 'whistle' as const, title: 'Entrenador', description: 'Dirige tu equipo y entrenamientos' },
+  { id: 'venue', icon: 'grid' as const, title: 'Sede', description: 'Publica canchas y recibe reservas' },
+  { id: 'org', icon: 'trophy' as const, title: 'Organización', description: 'Crea torneos y valida resultados' },
+];
+
+function MembershipComponentsTab() {
+  const [selectedPlan, setSelectedPlan] = useState('player');
+
+  return (
+    <>
+      <Section title="GuestBanner">
+        <GuestBanner />
+      </Section>
+
+      <Section title="MembershipCard & MembershipList">
+        <MembershipList plans={MOCK_DS_PLANS} selectedId={selectedPlan} onSelect={setSelectedPlan} />
+      </Section>
+
+      <Section title="FeatureLockCard">
+        <FeatureLockCard
+          description="Regístrate con un plan para crear partidos, unirte y formar tu equipo."
+          onJoin={() => {}}
+        />
       </Section>
     </>
   );

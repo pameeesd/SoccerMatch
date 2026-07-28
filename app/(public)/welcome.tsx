@@ -4,13 +4,10 @@ import { useRouter } from 'expo-router';
 import { Screen, LogoSoccerMatch } from '@/components/layout';
 import { Button, Text } from '@/components/ui';
 import { theme } from '@/theme';
-import { AUTH_ROUTES } from '@/navigation';
 
 /**
  * WelcomeScreen (app/(public)/welcome.tsx)
- * -------------------------------------------------------------------------
  * Portada del flujo público y de autenticación de SoccerMatch.
- * Reutiliza estrictamente los componentes visuales y tokens del Design System.
  */
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -34,21 +31,21 @@ export default function WelcomeScreen() {
           label="Iniciar sesión"
           variant="primary"
           block
-          onPress={() => router.push(AUTH_ROUTES.LOGIN as any)}
+          onPress={() => router.push('/(public)/login' as any)}
         />
 
         <Button
           label="Crear cuenta"
           variant="secondary"
           block
-          onPress={() => router.push(AUTH_ROUTES.ACCOUNT_TYPE as any)}
+          onPress={() => router.push('/(public)/login' as any)}
         />
 
         <Button
           label="Continuar como invitado"
           variant="tertiary"
           block
-          onPress={() => router.push(AUTH_ROUTES.LOGIN as any)}
+          onPress={() => router.push('/(public)/choose-membership' as any)}
         />
       </View>
     </Screen>

@@ -11,16 +11,22 @@ import { MatchCard } from '@/components/composite/MatchCard';
 import { Icon } from '@/components/ui/Icon';
 
 import { AvailabilityCard } from '@/components/match/AvailabilityCard';
+import { FeatureLockCard } from '@/components/membership/FeatureLockCard';
 import { useMatches } from '@/features/matches/hooks/useMatches';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
+import type { UserMode } from '@/shared/types/capabilities';
 import { theme } from '@/theme';
 
+export interface MatchesScreenProps {
+  mode?: UserMode;
+}
+
 /**
- * MatchesScreen (Jugador / Partidos) — Descubrimiento y gestión de partidos.
- * Composición visual 1:1 con la captura de Figma.
+ * MatchesScreen (Partidos) — Descubrimiento y gestión de partidos.
+ * Soporta modo 'player' (por defecto) y modo 'guest' (bloqueado con FeatureLockCard).
  */
-export function MatchesScreen() {
+export function MatchesScreen({ mode = 'player' }: MatchesScreenProps) {
   const router = useRouter();
   const {
     available,
@@ -32,14 +38,19 @@ export function MatchesScreen() {
     isError,
   } = useMatches();
 
+  const isGuest = mode === 'guest';
+
   const handleTabChange = (tab: BottomTab) => {
     if (tab === 'matches') return;
-    if (tab === 'home') router.replace('/(player)/home' as any);
-    if (tab === 'stats') router.replace('/(player)/stats' as any);
-    if (tab === 'profile') router.replace('/(player)/profile' as any);
+    const prefix = isGuest ? '/(guest)' : '/(player)';
+    router.replace(`${prefix}/${tab}` as any);
   };
 
   const handleCreateMatch = () => {
+    if (isGuest) {
+      router.push('/(public)/choose-membership' as any);
+      return;
+    }
     Alert.alert(
       'Crear Partido',
       'Flujo de creación de partido (Sprint futuro).',
@@ -48,6 +59,10 @@ export function MatchesScreen() {
   };
 
   const handleJoinMatch = () => {
+    if (isGuest) {
+      router.push('/(public)/choose-membership' as any);
+      return;
+    }
     Alert.alert(
       'Unirme al partido',
       'Te has unido al partido de Fútbol 5 en Cancha Maipú.',
@@ -57,70 +72,81 @@ export function MatchesScreen() {
 
   return (
     <Screen scroll={false}>
-      {/* 1. Top Bar con Título "Partidos" y Botón verde "+" arriba a la derecha (1:1 Figma) */}
+      {/* 1. Top Bar */}
       <TopAppBar
+        showBack={isGuest}
         title="Partidos"
+        onBackPress={isGuest ? () => router.back() : undefined}
         rightActions={
-          <Pressable
-            onPress={handleCreateMatch}
-            accessibilityRole="button"
-            accessibilityLabel="Crear nuevo partido"
-            style={styles.topCreateButton}
-          >
-            <Icon name="plus" size="sm" color={theme.colors.text.inverse} />
-          </Pressable>
+          !isGuest ? (
+            <Pressable
+              onPress={handleCreateMatch}
+              accessibilityRole="button"
+              accessibilityLabel="Crear nuevo partido"
+              style={styles.topCreateButton}
+            >
+              <Icon name="plus" size="sm" color={theme.colors.text.inverse} />
+            </Pressable>
+          ) : undefined
         }
       />
 
-      {/* 2. Área desplazable de partidos */}
+      {/* 2. Área desplazable */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         <PageContainer>
-          {/* Tarjeta de Disponibilidad */}
-          <AvailabilityCard available={available} onToggle={toggleAvailability} />
-
-          {/* Estados de Carga / Error / Secciones */}
-          {isLoading ? (
-            <SkeletonCard />
-          ) : isError ? (
-            <ErrorState />
+          {isGuest ? (
+            /* Modo Invitado: Pantalla Bloqueada 1:1 con Figma */
+            <FeatureLockCard
+              title="Función para miembros"
+              description="Regístrate con un plan para crear partidos, unirte y formar tu equipo."
+              onJoin={() => router.push('/(public)/choose-membership' as any)}
+            />
           ) : (
+            /* Modo Jugador: Descubrimiento de partidos completo */
             <>
-              {/* Partidos Agendados */}
-              <View style={styles.section}>
-                <SectionHeader title="Partidos agendados" />
-                <View style={styles.list}>
-                  {scheduledMatches.map((m) => (
-                    <MatchCard key={m.id} data={m} />
-                  ))}
-                </View>
-              </View>
+              <AvailabilityCard available={available} onToggle={toggleAvailability} />
 
-              {/* PRÓXIMOS */}
-              <View style={styles.section}>
-                <SectionHeader title="PRÓXIMOS" />
-                <View style={styles.list}>
-                  {upcomingMatches.map((m) => (
-                    <MatchCard key={m.id} data={m} />
-                  ))}
-                </View>
-              </View>
+              {isLoading ? (
+                <SkeletonCard />
+              ) : isError ? (
+                <ErrorState />
+              ) : (
+                <>
+                  <View style={styles.section}>
+                    <SectionHeader title="Partidos agendados" />
+                    <View style={styles.list}>
+                      {scheduledMatches.map((m) => (
+                        <MatchCard key={m.id} data={m} />
+                      ))}
+                    </View>
+                  </View>
 
-              {/* BUSCANDO JUGADORES */}
-              <View style={styles.section}>
-                <SectionHeader title="BUSCANDO JUGADORES" />
-                <View style={styles.list}>
-                  {recruitingMatches.map((m) => (
-                    <MatchCard
-                      key={m.id}
-                      data={{ ...m, onJoinPress: handleJoinMatch }}
-                    />
-                  ))}
-                </View>
-              </View>
+                  <View style={styles.section}>
+                    <SectionHeader title="PRÓXIMOS" />
+                    <View style={styles.list}>
+                      {upcomingMatches.map((m) => (
+                        <MatchCard key={m.id} data={m} />
+                      ))}
+                    </View>
+                  </View>
+
+                  <View style={styles.section}>
+                    <SectionHeader title="BUSCANDO JUGADORES" />
+                    <View style={styles.list}>
+                      {recruitingMatches.map((m) => (
+                        <MatchCard
+                          key={m.id}
+                          data={{ ...m, onJoinPress: handleJoinMatch }}
+                        />
+                      ))}
+                    </View>
+                  </View>
+                </>
+              )}
             </>
           )}
         </PageContainer>

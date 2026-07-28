@@ -14,14 +14,18 @@ import { ToggleItem } from '@/components/lists/ToggleItem';
 import { DangerAction } from '@/components/lists/DangerAction';
 
 import { useSettings } from '@/features/settings/hooks/useSettings';
+import type { UserMode } from '@/shared/types/capabilities';
 import { theme } from '@/theme';
 
+export interface SettingsScreenProps {
+  mode?: UserMode;
+}
+
 /**
- * SettingsScreen (Jugador / Perfil / Configuración) — Pantalla de Ajustes y Perfil.
- * No contiene lógica visual ni de negocio directa; compone componentes reutilizables
- * del Design System y consume el hook useSettings().
+ * SettingsScreen (Configuración) — Pantalla de Ajustes y Perfil.
+ * Soporta modo 'player' (por defecto) y modo 'guest' (ProfileSummaryCard con rol INVITADO).
  */
-export function SettingsScreen() {
+export function SettingsScreen({ mode = 'player' }: SettingsScreenProps) {
   const router = useRouter();
   const {
     profile,
@@ -32,11 +36,12 @@ export function SettingsScreen() {
     logout,
   } = useSettings();
 
+  const isGuest = mode === 'guest';
+
   const handleTabChange = (tab: BottomTab) => {
     if (tab === 'profile') return;
-    if (tab === 'home') router.replace('/(player)/home' as any);
-    if (tab === 'matches') router.replace('/(player)/matches' as any);
-    if (tab === 'stats') router.replace('/(player)/stats' as any);
+    const prefix = isGuest ? '/(guest)' : '/(player)';
+    router.replace(`${prefix}/${tab}` as any);
   };
 
   return (
@@ -55,8 +60,11 @@ export function SettingsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <PageContainer>
-          {/* Tarjeta de Resumen de Perfil */}
-          <ProfileSummaryCard name={profile.name} role={profile.role} />
+          {/* Tarjeta de Resumen de Perfil (Role 'INVITADO' si isGuest) */}
+          <ProfileSummaryCard
+            name={profile.name}
+            role={isGuest ? 'INVITADO' : profile.role}
+          />
 
           {/* Sección CUENTA */}
           <SettingsSection title={accountSettings.title}>

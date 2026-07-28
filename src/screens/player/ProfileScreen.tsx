@@ -14,90 +14,110 @@ import { PerformanceChartCard } from '@/components/profile/PerformanceChartCard'
 import { StatsGrid } from '@/components/profile/StatsGrid';
 import { RecentMatchesSection } from '@/components/profile/RecentMatchesSection';
 import { ProfileClubCard } from '@/components/profile/ProfileClubCard';
+import { FeatureLockCard } from '@/components/membership/FeatureLockCard';
 
 import { useProfile } from '@/features/profile/hooks/useProfile';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
+import type { UserMode } from '@/shared/types/capabilities';
 import { theme } from '@/theme';
 
+export interface ProfileScreenProps {
+  mode?: UserMode;
+}
+
 /**
- * ProfileScreen (Jugador / Perfil) — Pantalla principal de Perfil de Jugador.
- * Composición pura de componentes del Design System conectados a useProfile().
+ * ProfileScreen (Perfil) — Pantalla de Perfil de Jugador.
+ * Soporta modo 'player' (por defecto) y modo 'guest' (bloqueado con FeatureLockCard).
  */
-export function ProfileScreen() {
+export function ProfileScreen({ mode = 'player' }: ProfileScreenProps) {
   const router = useRouter();
   const { profile, stats, recentMatches, clan, team, isLoading, isError } = useProfile();
+  const isGuest = mode === 'guest';
 
   const handleTabChange = (tab: BottomTab) => {
     if (tab === 'profile') return;
-    if (tab === 'home') router.replace('/(player)/home' as any);
-    if (tab === 'matches') router.replace('/(player)/matches' as any);
-    if (tab === 'stats') router.replace('/(player)/stats' as any);
+    const prefix = isGuest ? '/(guest)' : '/(player)';
+    router.replace(`${prefix}/${tab}` as any);
   };
 
   return (
     <Screen scroll={false}>
-      {/* 1. Header con Título, Ícono de Mensaje e Ícono de Ajustes */}
+      {/* 1. Header */}
       <TopAppBar
+        showBack={isGuest}
         title="Perfil"
+        onBackPress={isGuest ? () => router.back() : undefined}
         rightActions={
-          <>
-            <AppBarAction iconName="message" />
+          !isGuest ? (
+            <>
+              <AppBarAction iconName="message" />
+              <AppBarAction
+                iconName="gear"
+                onPress={() => router.push('/(player)/profile/settings' as any)}
+              />
+            </>
+          ) : (
             <AppBarAction
               iconName="gear"
-              onPress={() => router.push('/(player)/profile/settings' as any)}
+              onPress={() => router.push('/(guest)/settings' as any)}
             />
-          </>
+          )
         }
       />
 
-      {/* 2. Área desplazable de perfil */}
+      {/* 2. Área desplazable */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         <PageContainer>
-          {/* Header de Identidad del Jugador */}
-          <PlayerProfileHeader
-            name={profile.name}
-            position={profile.position}
-            friends={profile.friends}
-            avatar={profile.avatar}
-          />
-
-          {/* Gráfico de Evolución de Rendimiento */}
-          <PerformanceChartCard title="Evolución" year={2025} month="Enero" />
-
-          {/* Estados de Carga / Error / Stats */}
-          {isLoading ? (
-            <SkeletonCard />
-          ) : isError ? (
-            <ErrorState />
+          {isGuest ? (
+            /* Modo Invitado: Pantalla Bloqueada 1:1 con Figma */
+            <FeatureLockCard
+              title="Función para miembros"
+              description="Regístrate con un plan para poder personalizar tu perfil."
+              onJoin={() => router.push('/(public)/choose-membership' as any)}
+            />
           ) : (
+            /* Modo Jugador: Perfil completo */
             <>
-              {/* Grilla de 4 Estadísticas */}
-              <StatsGrid stats={stats} />
-
-              {/* Sección Partidos Recientes */}
-              <RecentMatchesSection matches={recentMatches} />
-
-              {/* Secciones Mi Clan y Mi Equipo */}
-              <SectionHeader title="Mi clan" />
-              <ProfileClubCard
-                title={clan.title}
-                subtitle={clan.subtitle}
-                ranking={clan.ranking}
-                borderAccent={clan.borderAccent}
+              <PlayerProfileHeader
+                name={profile.name}
+                position={profile.position}
+                friends={profile.friends}
+                avatar={profile.avatar}
               />
 
-              <SectionHeader title="Mi equipo" />
-              <ProfileClubCard
-                title={team.title}
-                subtitle={team.subtitle}
-                ranking={team.ranking}
-                borderAccent={team.borderAccent}
-              />
+              <PerformanceChartCard title="Evolución" year={2025} month="Enero" />
+
+              {isLoading ? (
+                <SkeletonCard />
+              ) : isError ? (
+                <ErrorState />
+              ) : (
+                <>
+                  <StatsGrid stats={stats} />
+                  <RecentMatchesSection matches={recentMatches} />
+
+                  <SectionHeader title="Mi clan" />
+                  <ProfileClubCard
+                    title={clan.title}
+                    subtitle={clan.subtitle}
+                    ranking={clan.ranking}
+                    borderAccent={clan.borderAccent}
+                  />
+
+                  <SectionHeader title="Mi equipo" />
+                  <ProfileClubCard
+                    title={team.title}
+                    subtitle={team.subtitle}
+                    ranking={team.ranking}
+                    borderAccent={team.borderAccent}
+                  />
+                </>
+              )}
             </>
           )}
         </PageContainer>

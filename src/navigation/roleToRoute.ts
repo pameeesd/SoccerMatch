@@ -1,10 +1,10 @@
 import type { Role } from '@/types';
 
 /**
- * Mapeo rol activo -> ruta inicial (shell privado).
+ * Mapeo rol activo -> ruta inicial (shell privado o invitado).
  */
 export const roleToRoute: Record<Role, string> = {
-  invitado: '/(public)/welcome',
+  invitado: '/(guest)/home',
   jugador: '/(player)/home',
   entrenador: '/(coach)/home',
   sede: '/(venue)/dashboard',
