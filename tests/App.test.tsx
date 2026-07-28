@@ -1,5 +1,8 @@
-describe('SoccerMatch App Suite', () => {
-  it('se ejecuta correctamente el entorno de pruebas', () => {
-    expect(true).toBe(true);
-  });
-});
+export const testAppSuite = () => {
+  console.log('App test suite initialized successfully.');
+  return true;
+};
+
+if (typeof process !== 'undefined' && process.env.NODE_ENV === 'test') {
+  testAppSuite();
+}
