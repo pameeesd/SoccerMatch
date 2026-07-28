@@ -5,11 +5,31 @@ import { Text } from '@/components/ui/Text';
 import { theme } from '@/theme';
 import { AppBarAction } from './AppBarAction';
 import { BackButton } from './BackButton';
-import type { TopAppBarProps } from './types';
+import type { TopAppBarProps, TopAppBarVariant } from './types';
+import type { IconName } from '@/components/ui/Icon';
+
+type ActionItemConfig = {
+  type: 'bell' | 'message';
+  iconName: IconName;
+};
+
+const ACTIONS_BY_VARIANT: Record<TopAppBarVariant, ActionItemConfig[]> = {
+  guest: [{ type: 'bell', iconName: 'bell' }],
+  player: [
+    { type: 'message', iconName: 'message' },
+    { type: 'bell', iconName: 'bell' },
+  ],
+  coach: [
+    { type: 'message', iconName: 'message' },
+    { type: 'bell', iconName: 'bell' },
+  ],
+  venue: [{ type: 'bell', iconName: 'bell' }],
+  organization: [{ type: 'bell', iconName: 'bell' }],
+};
 
 /**
  * TopAppBar — Header genérico adaptable según variante (guest, player, coach, organization, venue).
- * Totalmente desacoplado de Expo Router.
+ * Totalmente declarativo y desacoplado de Expo Router.
  */
 export function TopAppBar({
   variant = 'guest',
@@ -20,6 +40,8 @@ export function TopAppBar({
   showBack = false,
   onBackPress,
 }: TopAppBarProps) {
+  const defaultActions = ACTIONS_BY_VARIANT[variant] ?? ACTIONS_BY_VARIANT.guest;
+
   return (
     <View style={styles.container}>
       <View style={styles.leftGroup}>
@@ -35,16 +57,15 @@ export function TopAppBar({
       </View>
 
       <View style={styles.rightGroup}>
-        {rightActions ? (
-          rightActions
-        ) : variant === 'guest' ? (
-          <AppBarAction iconName="bell" onPress={onNotificationPress} />
-        ) : (
-          <>
-            <AppBarAction iconName="message" onPress={onMessagePress} />
-            <AppBarAction iconName="bell" onPress={onNotificationPress} />
-          </>
-        )}
+        {rightActions
+          ? rightActions
+          : defaultActions.map((action) => (
+              <AppBarAction
+                key={action.type}
+                iconName={action.iconName}
+                onPress={action.type === 'bell' ? onNotificationPress : onMessagePress}
+              />
+            ))}
       </View>
     </View>
   );

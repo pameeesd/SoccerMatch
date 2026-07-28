@@ -110,18 +110,20 @@ Login resuelve el rol contra la DB y `roleToRoute` redirige al shell:
 
 ## 4. Design System en código
 
-Espejo de la jerarquía de Figma:
+Espejo de la jerarquía de Figma y arquitectura "desde el Design System hacia las pantallas":
 
-- **Tier 1 (`components/ui`)** — primitivos derivados de tokens. `Button` replica el
-  componente `742:1445` (4 variantes × 3 tamaños, Loading/Disabled booleanos).
-  `Input` usa fill semitransparente para que el FondoHero filtre por detrás.
-- **Tier 2 (`components/composite`)** — compuestos. Hoy en **v0 de andamiaje**;
-  alinear con el DS cuando se diseñen.
-- **FutCard** está como **stub**: fija el contrato de datos (NOTA 0–10, grilla de 6
-  métricas PJ/GOL/AST/%VIC/MVP/NOTA, 4 peer-ratings PUN/COM/NIV/FP, rareza). El
-  render fiel se hará con el **SVG exportado desde Affinity** (lo provee Pamela): el
-  marco/bordes/flourishes van como vector y los datos se superponen como capas RN
-  encima. `react-native-skia` queda para efectos que el SVG no cubra (glow, etc.).
+### Jerarquía del Design System
+
+1. **Foundation (`src/theme/`, `DS_ICONS`)**: Tokens (colores, espaciado, tipografía, bordes, elevación, íconos y marcas).
+2. **Primitive (`src/components/ui/`)**: Componentes básicos (Text, Icon, Button, Badge, Chip, Avatar, Input, Toggle).
+3. **Composite (`src/components/composite/`)**: Combinación de primitivos (MatchCard, FutCard, AchievementCard, ClanCard, Toast).
+4. **Navigation (`src/components/navigation/`)**: Sistema de navegación reutilizable (BottomNavigation, BottomNavigationItem, TopAppBar, AppBarAction, BackButton, SearchHeader).
+5. **Layout (`src/components/layout/`)**: Estructura (SafeAreaLayout, Screen, PageContainer, ScreenHeader, ContentContainer, KeyboardContainer, FondoHero).
+6. **Feature (`src/features/`)**: Componentes exclusivos de un módulo de dominio que no son reutilizables fuera de él.
+
+> 🔴 **REGLA PERMANENTE DEL PROYECTO (OBLIGATORIA)**:
+> Toda nueva UI reutilizable debe incorporarse **primero al Design System** antes de implementarse en una pantalla.
+> Las pantallas son meras composiciones de componentes del Design System + hooks + navegación. Si un patrón visual aparece en 2 o más pantallas, se extrae inmediatamente al DS.
 
 ### Fondo
 
