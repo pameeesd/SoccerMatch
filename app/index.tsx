@@ -1,13 +1,10 @@
-import { Redirect } from 'expo-router';
-import { useSession } from '@/hooks';
-import { roleToRoute } from '@/navigation/roleToRoute';
+import { SplashScreen } from '@/screens/SplashScreen';
 
 /**
- * Punto de entrada. Si no hay sesión -> flujo Invitado (splash).
- * Si hay sesión -> shell del rol activo. (El gate de "listo" lo hace _layout.)
+ * Punto de entrada inicial. Renderiza el Splash animado de SoccerMatch.
+ * Al finalizar la animación, el SplashScreen comprueba la sesión y delega
+ * la navegación a Home (autenticado) o Login (no autenticado).
  */
 export default function Index() {
-  const { isAuthenticated, activeRole } = useSession();
-  const target = isAuthenticated ? roleToRoute[activeRole] : '/(auth)/login';
-  return <Redirect href={target as any} />;
+  return <SplashScreen />;
 }

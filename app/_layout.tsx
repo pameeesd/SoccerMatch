@@ -16,6 +16,7 @@ import { AppProviders, ErrorBoundary } from '@/providers';
 import { FondoHero } from '@/components/layout';
 import { useSession, useAuthBridge } from '@/hooks';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { roleToRoute } from '@/navigation/roleToRoute';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -74,19 +75,36 @@ function RootNavigator() {
 
 /**
  * Guard de sesión. Redirige según el estado de auth:
- * - no autenticado fuera de (auth) -> login
- * - autenticado dentro de (auth)   -> shell del jugador
- * Nota: lee `useAuthStore`. Hasta que el login llame `signIn(...)`, el estado
- * inicial es 'unauthenticated' y todas las rutas fuera de (auth) van a /login.
+ * - Permite mostrar la pantalla inicial "/" (index / SplashScreen) sin bloquear la animación.
+ * - Una vez fuera de la pantalla inicial, protege rutas privadas:
+ *   - no autenticado fuera de (auth) -> login
+ *   - autenticado dentro de (auth)   -> shell del rol activo
  */
 function Guard({ children }: { children: React.ReactNode }) {
   useAuthBridge(); // sincroniza useAuthStore con la sesión real (useSessionStore)
   const status = useAuthStore((s) => s.status);
+  const { activeRole } = useSession();
   const segments = useSegments();
-  const inAuth = segments[0] === '(auth)';
-  const isDsRoute = (segments[0] as string) === 'ds'; // catálogo del Design System (dev): accesible sin sesión
-  if (status === 'unauthenticated' && !inAuth && !isDsRoute) return <Redirect href="/(auth)/login" />;
-  if (status === 'authenticated' && inAuth) return <Redirect href="/(player)/home" />;
+  const currentSegment = segments[0] as string | undefined;
+
+  const isInitialRoute = !currentSegment || currentSegment === 'index';
+  const inAuth = currentSegment === '(auth)';
+  const isDsRoute = currentSegment === 'ds';
+
+  // No redirigir durante la pantalla inicial (Splash animado) ni en catálogo de DS
+  if (isInitialRoute || isDsRoute) {
+    return <>{children}</>;
+  }
+
+  if (status === 'unauthenticated' && !inAuth) {
+    return <Redirect href="/(auth)/login" />;
+  }
+
+  if (status === 'authenticated' && inAuth) {
+    const targetRoute = roleToRoute[activeRole] ?? '/(player)/home';
+    return <Redirect href={targetRoute as any} />;
+  }
+
   return <>{children}</>;
 }
 

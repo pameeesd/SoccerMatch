@@ -5,20 +5,29 @@ import { useSplashNavigation } from '@/animations/splash.animation';
 import { SplashBackground } from '@/components/splash/SplashBackground';
 import { SplashBall } from '@/components/splash/SplashBall';
 import { SplashLogo } from '@/components/splash/SplashLogo';
+import { useSession } from '@/hooks';
+import { roleToRoute } from '@/navigation/roleToRoute';
 
 /**
- * SplashScreen (Componente de Presentación)
+ * SplashScreen (Componente de Presentación y Decisión Inicial)
  * -------------------------------------------------------------------------
- * No contiene lógica de animación ni temporizadores directos.
- * Únicamente renderiza el árbol visual centrado y delega la navegación a
- * useSplashNavigation.
+ * Renderiza la animación del Splash animado de SoccerMatch.
+ * Al finalizar la animación, comprueba el estado de autenticación y navega:
+ * - Autenticado -> Home del rol activo (roleToRoute)
+ * - No autenticado -> /(auth)/login
  */
 export function SplashScreen() {
   const router = useRouter();
+  const { isAuthenticated, activeRole } = useSession();
 
   const handleNavigate = useCallback(() => {
-    router.replace('/guest');
-  }, [router]);
+    if (isAuthenticated && activeRole && activeRole !== 'invitado') {
+      const targetRoute = roleToRoute[activeRole] ?? '/(auth)/login';
+      router.replace(targetRoute as any);
+    } else {
+      router.replace('/(auth)/login');
+    }
+  }, [router, isAuthenticated, activeRole]);
 
   useSplashNavigation(handleNavigate);
 
