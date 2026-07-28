@@ -21,7 +21,7 @@ export function AvailabilityCard({ available, onToggle }: AvailabilityCardProps)
           Disponible para jugar
         </Text>
         <Text variant="body.sm" color="muted">
-          Recibe invitaciones a partidos abiertos de tu zona
+          Recibe notificaciones cuando falten jugadores
         </Text>
       </View>
       <Toggle value={available} onValueChange={onToggle} />
@@ -38,7 +38,6 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing[3],
     backgroundColor: theme.colors.bg.surface,
     borderRadius: theme.radius.lg,
-    marginHorizontal: theme.spacing[4],
     marginVertical: theme.spacing[2],
   },
   textWrap: {

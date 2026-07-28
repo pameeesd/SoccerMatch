@@ -1,16 +1,10 @@
 import React from 'react';
 import { Image, Pressable, View, StyleSheet } from 'react-native';
 import { theme } from '@/theme';
-import { Text } from '@/components/ui';
-import { Badge } from '@/components/ui/Badge';
+import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
 
-/**
- * MatchCard — Componente canónico de partido del DS.
- * Soporta variantes:
- *  - 'live'       → Marcador visible + badge/subtítulo EN VIVO.
- *  - 'scheduled'  → Partido agendado con fecha/hora.
- *  - 'recruiting' → Partido abierto buscando jugadores (lugar, horario, cupos 7/10).
- */
 export type MatchState = 'upcoming' | 'live' | 'final' | 'sooner' | 'recruiting' | 'finished' | 'cancelled';
 export type MatchCardVariant = 'live' | 'scheduled' | 'recruiting';
 
@@ -20,12 +14,13 @@ export type MatchCardData = {
   away?: { name: string; crest?: string };
   scoreHome?: number | null;
   scoreAway?: number | null;
-  time?: string;          // "19:00"
-  subtitle?: string;      // "Hoy" / "LIGA LOCAL - 19:30" / "Cancha Maipú"
+  time?: string;          // "19:00" / "45' · 2T" / "Sáb 20:00"
+  subtitle?: string;      // "Hoy" / "28/07" / "Fútbol 5 · Partido abierto"
   location?: string;      // "Cancha Maipú"
-  playersSlots?: string;  // "7/10 jugadores"
+  playersSlots?: string;  // "7/10"
   state?: MatchState;
   variant?: MatchCardVariant;
+  onJoinPress?: () => void;
 };
 
 const initials = (name: string) =>
@@ -37,33 +32,41 @@ export function MatchCard({ data, onPress }: { data: MatchCardData; onPress?: ()
   const featured = data.state === 'sooner';
   const showScores = (data.state === 'live' || data.state === 'final') && !isRecruiting;
 
-  // Variante Recruiting (Partido Abierto / Buscando Jugadores)
+  // Variante Recruiting (Partido Abierto / Buscando Jugadores - 1:1 Figma)
   if (isRecruiting) {
     return (
-      <Pressable onPress={onPress} style={[styles.card, styles.recruitingCard]}>
+      <View style={[styles.card, styles.recruitingCard]}>
+        {/* Header: Título y Pill 7/10 */}
         <View style={styles.recruitingHeader}>
-          <View style={styles.recruitingInfo}>
-            <Text variant="body.mdStrong" style={styles.teamName} numberOfLines={1}>
-              {data.subtitle || 'Fútbol 5 · Partido abierto'}
-            </Text>
-            <Text variant="body.sm" color="muted">
-              {data.time ? `${data.time} · ` : ''}{data.location || 'Cancha local'}
-            </Text>
-          </View>
-          <Badge label="BUSCANDO JUGADORES" tone="warning" />
+          <Text variant="body.mdStrong" style={styles.recruitingTitle} numberOfLines={1}>
+            {data.subtitle || 'Fútbol 5 · Partido abierto'}
+          </Text>
+          {data.playersSlots ? (
+            <View style={styles.slotsPill}>
+              <Text variant="label.xs" style={styles.slotsPillText}>
+                {data.playersSlots}
+              </Text>
+            </View>
+          ) : null}
         </View>
 
-        {data.playersSlots ? (
-          <View style={styles.slotsRow}>
-            <View style={styles.slotsBarBg}>
-              <View style={styles.slotsBarFill} />
-            </View>
-            <Text variant="label.xs" color="muted">
-              {data.playersSlots}
-            </Text>
-          </View>
-        ) : null}
-      </Pressable>
+        {/* Info: Hora y Ubicación con Ícono de Reloj */}
+        <View style={styles.recruitingMeta}>
+          <Icon name="clock" size="xs" color={theme.colors.text.muted} />
+          <Text variant="body.sm" color="muted">
+            {data.time ? `${data.time} · ` : ''}{data.location || 'Cancha local'}
+          </Text>
+        </View>
+
+        {/* Botón Principal: Unirme */}
+        <Button
+          label="Unirme"
+          variant="primary"
+          size="md"
+          onPress={data.onJoinPress ?? onPress}
+          style={styles.joinButton}
+        />
+      </View>
     );
   }
 
@@ -142,38 +145,42 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'stretch',
     borderColor: theme.colors.border.default,
-    gap: theme.spacing[2],
+    padding: theme.spacing[4],
+    gap: theme.spacing[3],
   },
   recruitingHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  recruitingInfo: {
-    gap: 2,
+  recruitingTitle: {
+    color: theme.colors.text.primary,
+    fontWeight: '700',
     flex: 1,
     paddingRight: theme.spacing[2],
   },
-  slotsRow: {
+  slotsPill: {
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: theme.radius.pill,
+    paddingHorizontal: theme.spacing[2],
+    paddingVertical: 3,
+  },
+  slotsPillText: {
+    color: theme.colors.brand.primary,
+    fontWeight: '700',
+    fontSize: 12,
+  },
+  recruitingMeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.spacing[3],
-    marginTop: 4,
+    gap: theme.spacing[2],
   },
-  slotsBarBg: {
-    flex: 1,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    overflow: 'hidden',
+  joinButton: {
+    marginTop: theme.spacing[1],
+    backgroundColor: theme.colors.brand.primary,
+    borderRadius: theme.radius.pill,
   },
-  slotsBarFill: {
-    width: '70%',
-    height: '100%',
-    backgroundColor: theme.colors.semantic.warning,
-    borderRadius: 3,
-  },
-  time: { width: 44, alignItems: 'center', gap: 2 },
+  time: { width: 54, alignItems: 'center', gap: 2 },
   timeValue: { fontFamily: theme.fonts.semibold, fontSize: 13, lineHeight: 16, color: theme.colors.text.primary },
   timeSub: { fontFamily: theme.fonts.bold, fontSize: 9, lineHeight: 11 },
 
