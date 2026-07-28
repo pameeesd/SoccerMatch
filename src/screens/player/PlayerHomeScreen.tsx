@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SearchBox, TeamPills, MatchCard, FutCard, StatusBadge } from '../../components';
 import { theme } from '../../theme/theme';
 import { useAuth } from '../../data/AuthContext';
@@ -9,13 +9,17 @@ export const PlayerHomeScreen = () => {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {/* Botón Flotante Superior para Volver al Menú de Pantallas */}
+      <TouchableOpacity style={styles.backShowcaseBtn} onPress={logout}>
+        <Text style={styles.backShowcaseText}>⬅️ Menú de Pantallas Figma</Text>
+      </TouchableOpacity>
+
       {/* Header Con Perfil */}
       <View style={styles.header}>
         <View>
           <Text style={styles.greeting}>¡Hola, {user?.fullName || 'Alexis'}! ⚽</Text>
           <Text style={styles.roleSub}>Perfil Jugador (Nivel 88)</Text>
         </View>
-        <Text style={styles.logout} onPress={logout}>Salir</Text>
       </View>
 
       {/* Buscador de Figma (34px pill) */}
@@ -74,10 +78,11 @@ export const PlayerHomeScreen = () => {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.bg.canvas },
   content: { padding: theme.spacing[4], paddingTop: theme.spacing[10] },
+  backShowcaseBtn: { backgroundColor: theme.colors.bg.surfaceRaised, paddingVertical: 8, paddingHorizontal: 12, borderRadius: theme.radius.pill, alignSelf: 'flex-start', marginBottom: theme.spacing[3], borderWidth: 1, borderColor: theme.colors.border.brand },
+  backShowcaseText: { color: theme.colors.brand.primary, fontSize: 12, fontWeight: '800' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: theme.spacing[3] },
   greeting: { fontSize: 22, fontWeight: '800', color: theme.colors.text.primary },
   roleSub: { fontSize: 13, color: theme.colors.brand.primary, marginTop: 2, fontWeight: '600' },
-  logout: { color: theme.colors.semantic.danger, fontWeight: '700' },
   sectionTitle: { fontSize: 15, fontWeight: '700', color: theme.colors.text.primary, marginTop: theme.spacing[4], marginBottom: theme.spacing[2] },
   liveHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: theme.spacing[2] },
 });

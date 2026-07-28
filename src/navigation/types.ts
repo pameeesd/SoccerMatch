@@ -27,6 +27,7 @@ export type GuestTabParamList = {
 };
 
 export type RootStackParamList = {
+  Showcase: undefined;
   Splash: undefined;
   Auth: undefined;
   PlayerMain: undefined;

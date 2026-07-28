@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Card, Button, StatusBadge } from '../../components';
 import { theme } from '../../theme/theme';
 import { useAuth } from '../../data/AuthContext';
@@ -9,12 +9,15 @@ export const OrgHomeScreen = () => {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <TouchableOpacity style={styles.backShowcaseBtn} onPress={logout}>
+        <Text style={styles.backShowcaseText}>⬅️ Menú de Pantallas Figma</Text>
+      </TouchableOpacity>
+
       <View style={styles.header}>
         <View>
           <Text style={styles.title}>Gestión de Torneos 🏆</Text>
           <Text style={styles.sub}>Organización: {user?.fullName || 'Liga Biobío 2026'}</Text>
         </View>
-        <Text style={styles.logout} onPress={logout}>Salir</Text>
       </View>
 
       <Card>
@@ -68,10 +71,11 @@ export const OrgHomeScreen = () => {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.bg.canvas },
   content: { padding: theme.spacing[4], paddingTop: theme.spacing[10] },
+  backShowcaseBtn: { backgroundColor: theme.colors.bg.surfaceRaised, paddingVertical: 8, paddingHorizontal: 12, borderRadius: theme.radius.pill, alignSelf: 'flex-start', marginBottom: theme.spacing[3], borderWidth: 1, borderColor: theme.colors.border.brand },
+  backShowcaseText: { color: theme.colors.brand.primary, fontSize: 12, fontWeight: '800' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: theme.spacing[4] },
   title: { fontSize: 22, fontWeight: '800', color: theme.colors.text.primary },
   sub: { fontSize: 13, color: theme.colors.brand.primary, marginTop: 2, fontWeight: '600' },
-  logout: { color: theme.colors.semantic.danger, fontWeight: '700' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   tournName: { fontSize: 16, fontWeight: '800', color: theme.colors.text.primary },
   tournSub: { fontSize: 12, color: theme.colors.text.secondary, marginTop: 2 },

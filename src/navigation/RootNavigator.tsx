@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './types';
-import { AuthNavigator } from './AuthNavigator';
+import { ScreenShowcaseScreen } from '../screens/ScreenShowcaseScreen';
 import { PlayerNavigator } from './PlayerNavigator';
 import { CoachNavigator } from './CoachNavigator';
 import { VenueNavigator } from './VenueNavigator';
@@ -14,7 +14,7 @@ import { theme } from '../theme/theme';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator = () => {
-  const { role, isAuthenticated } = useAuth();
+  const { user, role } = useAuth();
 
   return (
     <NavigationContainer
@@ -31,8 +31,8 @@ export const RootNavigator = () => {
       }}
     >
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {!isAuthenticated && role !== 'guest' ? (
-          <Stack.Screen name="Auth" component={AuthNavigator} />
+        {!user && role !== 'guest' ? (
+          <Stack.Screen name="Showcase" component={ScreenShowcaseScreen} />
         ) : (
           <>
             {role === 'player' && <Stack.Screen name="PlayerMain" component={PlayerNavigator} />}
