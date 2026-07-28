@@ -2,7 +2,7 @@
   "name": "soccermatch-app",
   "version": "1.0.0",
   "description": "SoccerMatch - Plataforma de Fútbol Multiperfil (iOS + Android)",
-  "main": "App.tsx",
+  "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
