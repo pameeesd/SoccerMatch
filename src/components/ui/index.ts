@@ -19,3 +19,8 @@ export * from './Checkbox';
 export * from './SegmentedControl';
 export * from './Tabs';
 export * from './Pill';
+export * from '@/shared/ui/Typography';
+export * from '@/shared/ui/PasswordInput';
+export * from '@/shared/ui/FormError';
+export * from '@/shared/ui/LoadingOverlay';
+

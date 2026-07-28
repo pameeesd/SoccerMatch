@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Link } from 'expo-router';
 import { Screen, LogoSoccerMatch } from '@/components/layout';
-import { Button, Input, Text } from '@/components/ui';
+import { Button, Input, Text, PasswordInput, FormError } from '@/components/ui';
 import { theme } from '@/theme';
 import { useLogin } from '@/features/auth';
 
@@ -36,18 +36,15 @@ export default function LoginScreen() {
           keyboardType="email-address"
           placeholder="tu@correo.cl"
         />
-        <Input
+        <PasswordInput
           label="Contraseña"
           value={password}
           onChangeText={setPassword}
-          secureTextEntry
           placeholder="••••••••"
         />
-        {error ? (
-          <Text variant="body.sm" style={{ color: theme.colors.semantic.danger }}>
-            {error}
-          </Text>
-        ) : null}
+        
+        <FormError message={error} />
+
         <Button label="Iniciar sesión" block loading={loading} onPress={() => submit(email, password)} />
       </View>
 
