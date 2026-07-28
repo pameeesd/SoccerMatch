@@ -92,7 +92,7 @@ function Guard({ children }: { children: React.ReactNode }) {
 
   // Si no es una ruta privada, permite renderizar la vista (public, auth, index, ds)
   if (!isProtected) {
-    if (status === 'authenticated' && inAuth) {
+    if (status === 'authenticated' && (inAuth || currentSegment === '(public)')) {
       const targetRoute = roleToRoute[activeRole] ?? '/(player)/home';
       return <Redirect href={targetRoute as any} />;
     }

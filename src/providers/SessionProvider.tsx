@@ -25,8 +25,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEYS.session);
+        // eslint-disable-next-line no-console
+        console.log('SESSION RAW:', raw);
         if (raw) {
           const parsed = JSON.parse(raw) as { token: string; user: any; role: any };
+          // eslint-disable-next-line no-console
+          console.log('SESSION PARSED:', parsed);
           if (parsed?.token) useSessionStore.getState().setSession(parsed);
         }
       } catch {

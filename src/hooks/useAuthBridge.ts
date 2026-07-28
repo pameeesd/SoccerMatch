@@ -24,6 +24,8 @@ export function useAuthBridge() {
   const hydrated = useSessionStore((s) => s.hydrated);
 
   useEffect(() => {
+    // eslint-disable-next-line no-console
+    console.log('AUTH BRIDGE STATE:', { hydrated, token, user, activeRole });
     const auth = useAuthStore.getState();
     if (!hydrated) {
       auth.setLoading();
