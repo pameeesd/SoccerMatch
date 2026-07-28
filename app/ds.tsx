@@ -73,6 +73,23 @@ import {
   MatchStatusBadge,
   MatchTeamRow,
   CreateMatchFAB,
+  MatchTypeSelector,
+  SportModeSelector,
+  MatchSettingRow,
+  MatchmakingCard,
+  MatchLobbyHeader,
+  PlayerRosterItem,
+  PlayerRosterList,
+  LobbyFooterActions,
+  LiveScoreboard,
+  LiveActionButton,
+  LiveActionBar,
+  MatchTimelineItem,
+  MatchTimeline,
+  ResultScoreCard,
+  GoalScorerCard,
+  RewardCard,
+  MVPCard,
   // membership
   MembershipCard,
   MembershipList,
@@ -825,38 +842,107 @@ const MOCK_DS_RECRUITING_MATCH = {
   variant: 'recruiting' as const,
 };
 
+const MOCK_DS_ROSTER = [
+  { id: '1', name: 'Diego Fuentes', position: 'Delantero', status: 'confirmed' as const },
+  { id: '2', name: 'Javier Reyes', position: 'Arquero', status: 'invited' as const },
+  { id: '3', name: 'Tomás Vera', position: 'Delantero', status: 'pending' as const },
+];
+
+const MOCK_DS_TIMELINE = [
+  { id: 't1', minute: "12'", description: 'Gol — D. Fuentes (LT)', emoji: '⚽' },
+  { id: 't2', minute: "31'", description: 'Amarilla — M. Soto (LT)', emoji: '🟨' },
+];
+
 function MatchComponentsTab() {
   const [avail, setAvail] = useState(true);
+  const [matchType, setMatchType] = useState<'open' | 'versus'>('open');
+  const [sportMode, setSportMode] = useState('Fútbol 5');
+  const [mmEnabled, setMmEnabled] = useState(true);
 
   return (
     <>
-      <Section title="AvailabilityCard">
-        <AvailabilityCard available={avail} onToggle={setAvail} />
+      {/* 1. DISCOVERY */}
+      <Section title="1. Match Discovery">
+        <Specimen label="AvailabilityCard">
+          <AvailabilityCard available={avail} onToggle={setAvail} />
+        </Specimen>
+        <Specimen label="MatchStatusBadge">
+          <Wrap>
+            <MatchStatusBadge status="live" />
+            <MatchStatusBadge status="finished" />
+            <MatchStatusBadge status="upcoming" />
+            <MatchStatusBadge status="recruiting" />
+          </Wrap>
+        </Specimen>
+        <Specimen label="MatchTeamRow">
+          <MatchTeamRow team="Los Tigres FC" score={2} />
+        </Specimen>
+        <Specimen label="MatchCard (Variante Recruiting)">
+          <MatchCard data={MOCK_DS_RECRUITING_MATCH} />
+        </Specimen>
       </Section>
 
-      <Section title="MatchStatusBadge">
-        <Wrap>
-          <MatchStatusBadge status="live" />
-          <MatchStatusBadge status="finished" />
-          <MatchStatusBadge status="upcoming" />
-          <MatchStatusBadge status="recruiting" />
-          <MatchStatusBadge status="cancelled" />
-        </Wrap>
+      {/* 2. CREATION */}
+      <Section title="2. Match Creation">
+        <Specimen label="MatchTypeSelector">
+          <MatchTypeSelector value={matchType} onChange={setMatchType} />
+        </Specimen>
+        <Specimen label="SportModeSelector">
+          <SportModeSelector selected={sportMode} onSelect={setSportMode} />
+        </Specimen>
+        <Specimen label="MatchSettingRow">
+          <MatchSettingRow icon="calendar" title="Fecha y hora" value="Sáb 14, 20:00" />
+        </Specimen>
+        <Specimen label="MatchmakingCard">
+          <MatchmakingCard enabled={mmEnabled} onToggle={setMmEnabled} />
+        </Specimen>
       </Section>
 
-      <Section title="MatchTeamRow">
-        <MatchTeamRow team="Los Tigres FC" score={2} />
-        <MatchTeamRow team="Colo-Colo" score={1} />
+      {/* 3. LOBBY */}
+      <Section title="3. Match Lobby">
+        <Specimen label="MatchLobbyHeader">
+          <MatchLobbyHeader
+            homeTeam="Los Tigres"
+            awayTeam="Defensa FC"
+            dateTimeText="Sábado 14 jun · 20:00"
+            venueText="Cancha Maipú · Fútbol 5"
+          />
+        </Specimen>
+        <Specimen label="PlayerRosterList">
+          <PlayerRosterList players={MOCK_DS_ROSTER} confirmedCount={1} totalCount={10} />
+        </Specimen>
+        <Specimen label="LobbyFooterActions">
+          <LobbyFooterActions onStartMatch={() => {}} onInvite={() => {}} />
+        </Specimen>
       </Section>
 
-      <Section title="MatchCard (Variante Recruiting / Partido Abierto)">
-        <MatchCard data={MOCK_DS_RECRUITING_MATCH} />
+      {/* 4. LIVE */}
+      <Section title="4. Live Match">
+        <Specimen label="LiveScoreboard">
+          <LiveScoreboard homeTeam="Los Tigres" awayTeam="Defensa FC" scoreHome={2} scoreAway={1} />
+        </Specimen>
+        <Specimen label="LiveActionBar">
+          <LiveActionBar onGoal={() => {}} onAssist={() => {}} onCard={() => {}} onFoul={() => {}} />
+        </Specimen>
+        <Specimen label="MatchTimeline">
+          <MatchTimeline events={MOCK_DS_TIMELINE} />
+        </Specimen>
       </Section>
 
-      <Section title="CreateMatchFAB (Botón flotante '+')">
-        <View style={{ height: 80, justifyContent: 'center', alignItems: 'center' }}>
-          <CreateMatchFAB onPress={() => {}} />
-        </View>
+      {/* 5. RESULTS */}
+      <Section title="5. Match Results">
+        <Specimen label="ResultScoreCard">
+          <ResultScoreCard homeTeam="Los Tigres" awayTeam="Defensa FC" scoreHome={2} scoreAway={1} />
+        </Specimen>
+        <Specimen label="GoalScorerCard">
+          <GoalScorerCard playerName="Juan Martín Lucero" goalsCount={2} />
+        </Specimen>
+        <Specimen label="RewardCard">
+          <RewardCard emoji="⭐" title="Experiencia ganada" valueText="+120 XP" />
+        </Specimen>
+        <Specimen label="MVPCard">
+          <MVPCard playerName="Diego Fuentes" statsSummary="2 goles · 1 asistencia" />
+        </Specimen>
       </Section>
     </>
   );

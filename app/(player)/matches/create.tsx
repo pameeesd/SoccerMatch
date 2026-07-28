@@ -1,6 +1,5 @@
-import { CreateMatchScreen } from '@/features/matches';
+import { CreateMatchScreen } from '@/screens/player/CreateMatchScreen';
 
-// Ruta: /(player)/matches/create — alta de un partido.
-export default function CreateMatchRoute() {
+export default function Route() {
   return <CreateMatchScreen />;
 }
