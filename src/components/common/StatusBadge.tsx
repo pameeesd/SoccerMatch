@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { theme } from '../../theme/theme';
 
 interface StatusBadgeProps {
-  status: 'active' | 'pending' | 'completed' | 'cancelled';
+  status: 'active' | 'pending' | 'completed' | 'cancelled' | 'live' | 'suspended';
   label: string;
 }
 
@@ -11,7 +11,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label }) => {
   const getColor = () => {
     switch (status) {
       case 'active': return theme.colors.semantic.success;
+      case 'live': return theme.colors.brand.accent;
       case 'pending': return theme.colors.semantic.warning;
+      case 'suspended': return theme.colors.semantic.warning;
       case 'completed': return theme.colors.semantic.info;
       case 'cancelled': return theme.colors.semantic.danger;
       default: return theme.colors.text.muted;
