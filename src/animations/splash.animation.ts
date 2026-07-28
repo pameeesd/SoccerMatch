@@ -127,7 +127,7 @@ export function useSplashLogoAnimation() {
 /**
  * Hook de navegación temporizada para el SplashScreen.
  */
-export function useSplashNavigation(onComplete: () => void) {
+export function useSplashTrigger(onComplete: () => void) {
   const handleComplete = useCallback(onComplete, [onComplete]);
 
   useEffect(() => {
@@ -138,5 +138,8 @@ export function useSplashNavigation(onComplete: () => void) {
     return () => clearTimeout(timer);
   }, [handleComplete]);
 }
+
+export const useSplashAnimation = useSplashTrigger;
+export const useSplashNavigation = useSplashTrigger;
 
 export default SplashConfig;

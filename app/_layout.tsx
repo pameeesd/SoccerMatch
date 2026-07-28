@@ -16,7 +16,7 @@ import { AppProviders, ErrorBoundary } from '@/providers';
 import { FondoHero } from '@/components/layout';
 import { useSession, useAuthBridge } from '@/hooks';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { roleToRoute } from '@/navigation/roleToRoute';
+import { isPrivateRoute, PUBLIC_ROUTES, roleToRoute } from '@/navigation';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -62,23 +62,23 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="index" />
-        <Stack.Screen name="ds" />
+        <Stack.Screen name="splash" />
+        <Stack.Screen name="(public)" />
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(player)" />
         <Stack.Screen name="(coach)" />
         <Stack.Screen name="(venue)" />
         <Stack.Screen name="(organization)" />
+        <Stack.Screen name="ds" />
       </Stack>
     </FondoHero>
   );
 }
 
 /**
- * Guard de sesión. Redirige según el estado de auth:
- * - Permite mostrar la pantalla inicial "/" (index / SplashScreen) sin bloquear la animación.
- * - Una vez fuera de la pantalla inicial, protege rutas privadas:
- *   - no autenticado fuera de (auth) -> login
- *   - autenticado dentro de (auth)   -> shell del rol activo
+ * Guard de sesión.
+ * Protege exclusivamente las rutas privadas ((player), (coach), (venue), (organization)).
+ * Nunca intercepta ni redirige prematuramente rutas públicas ((public), (auth), splash, index, ds).
  */
 function Guard({ children }: { children: React.ReactNode }) {
   useAuthBridge(); // sincroniza useAuthStore con la sesión real (useSessionStore)
@@ -87,22 +87,21 @@ function Guard({ children }: { children: React.ReactNode }) {
   const segments = useSegments();
   const currentSegment = segments[0] as string | undefined;
 
-  const isInitialRoute = !currentSegment || currentSegment === 'index';
   const inAuth = currentSegment === '(auth)';
-  const isDsRoute = currentSegment === 'ds';
+  const isProtected = isPrivateRoute(currentSegment);
 
-  // No redirigir durante la pantalla inicial (Splash animado) ni en catálogo de DS
-  if (isInitialRoute || isDsRoute) {
+  // Si no es una ruta privada, permite renderizar la vista (public, auth, index, ds)
+  if (!isProtected) {
+    if (status === 'authenticated' && inAuth) {
+      const targetRoute = roleToRoute[activeRole] ?? '/(player)/home';
+      return <Redirect href={targetRoute as any} />;
+    }
     return <>{children}</>;
   }
 
-  if (status === 'unauthenticated' && !inAuth) {
-    return <Redirect href="/(auth)/login" />;
-  }
-
-  if (status === 'authenticated' && inAuth) {
-    const targetRoute = roleToRoute[activeRole] ?? '/(player)/home';
-    return <Redirect href={targetRoute as any} />;
+  // En rutas privadas: si no hay sesión -> redirige a Welcome
+  if (status === 'unauthenticated') {
+    return <Redirect href={PUBLIC_ROUTES.WELCOME as any} />;
   }
 
   return <>{children}</>;

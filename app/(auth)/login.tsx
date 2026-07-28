@@ -6,6 +6,8 @@ import { Button, Input, Text } from '@/components/ui';
 import { theme } from '@/theme';
 import { useLogin } from '@/features/auth';
 
+import { AUTH_ROUTES } from '@/navigation';
+
 export default function LoginScreen() {
   const { submit, loading, error } = useLogin();
   const [email, setEmail] = useState('');
@@ -53,7 +55,7 @@ export default function LoginScreen() {
         <Text variant="body.sm" color="muted">
           ¿No tienes cuenta?{' '}
         </Text>
-        <Link href="/(auth)/account-type" asChild>
+        <Link href={AUTH_ROUTES.ACCOUNT_TYPE as any} asChild>
           <Pressable accessibilityRole="link">
             <Text variant="body.sm" style={{ color: theme.colors.brand.primary }}>
               Regístrate

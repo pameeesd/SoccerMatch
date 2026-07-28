@@ -1,35 +1,22 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useSplashNavigation } from '@/animations/splash.animation';
 import { SplashBackground } from '@/components/splash/SplashBackground';
 import { SplashBall } from '@/components/splash/SplashBall';
 import { SplashLogo } from '@/components/splash/SplashLogo';
-import { useSession } from '@/hooks';
-import { roleToRoute } from '@/navigation/roleToRoute';
+import { useSplashNavigation } from '@/features/auth';
+import { useSplashAnimation } from '@/animations/splash.animation';
 
 /**
- * SplashScreen (Componente de Presentación y Decisión Inicial)
+ * SplashScreen (Componente de Presentación)
  * -------------------------------------------------------------------------
- * Renderiza la animación del Splash animado de SoccerMatch.
- * Al finalizar la animación, comprueba el estado de autenticación y navega:
- * - Autenticado -> Home del rol activo (roleToRoute)
- * - No autenticado -> /(auth)/login
+ * Responsabilidades:
+ * 1. Renderiza las 3 capas del Splash animado de SoccerMatch (estático, pelota, logo).
+ * 2. Invoca la animación y delega la navegación a useSplashNavigation.
  */
 export function SplashScreen() {
-  const router = useRouter();
-  const { isAuthenticated, activeRole } = useSession();
+  const { navigate } = useSplashNavigation();
 
-  const handleNavigate = useCallback(() => {
-    if (isAuthenticated && activeRole && activeRole !== 'invitado') {
-      const targetRoute = roleToRoute[activeRole] ?? '/(auth)/login';
-      router.replace(targetRoute as any);
-    } else {
-      router.replace('/(auth)/login');
-    }
-  }, [router, isAuthenticated, activeRole]);
-
-  useSplashNavigation(handleNavigate);
+  useSplashAnimation(navigate);
 
   return (
     <View style={styles.container}>
