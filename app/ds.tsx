@@ -68,6 +68,11 @@ import {
   StatsGrid,
   RecentMatchesSection,
   ProfileClubCard,
+  // match
+  AvailabilityCard,
+  MatchStatusBadge,
+  MatchTeamRow,
+  CreateMatchFAB,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -124,6 +129,7 @@ export default function DsScreen() {
           {tab === 5 && <HomeComponentsTab />}
           {tab === 6 && <ListsComponentsTab />}
           {tab === 7 && <ProfileComponentsTab />}
+          {tab === 8 && <MatchComponentsTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -797,6 +803,54 @@ function ProfileComponentsTab() {
             borderAccent="blue"
           />
         </Specimen>
+      </Section>
+    </>
+  );
+}
+
+/* ======================================================== Componentes Match == */
+
+const MOCK_DS_RECRUITING_MATCH = {
+  id: 'ds_m1',
+  subtitle: 'Fútbol 5 · Partido abierto',
+  time: 'Hoy 20:00',
+  location: 'Cancha Maipú',
+  playersSlots: '7/10 jugadores',
+  variant: 'recruiting' as const,
+};
+
+function MatchComponentsTab() {
+  const [avail, setAvail] = useState(true);
+
+  return (
+    <>
+      <Section title="AvailabilityCard">
+        <AvailabilityCard available={avail} onToggle={setAvail} />
+      </Section>
+
+      <Section title="MatchStatusBadge">
+        <Wrap>
+          <MatchStatusBadge status="live" />
+          <MatchStatusBadge status="finished" />
+          <MatchStatusBadge status="upcoming" />
+          <MatchStatusBadge status="recruiting" />
+          <MatchStatusBadge status="cancelled" />
+        </Wrap>
+      </Section>
+
+      <Section title="MatchTeamRow">
+        <MatchTeamRow team="Los Tigres FC" score={2} />
+        <MatchTeamRow team="Colo-Colo" score={1} />
+      </Section>
+
+      <Section title="MatchCard (Variante Recruiting / Partido Abierto)">
+        <MatchCard data={MOCK_DS_RECRUITING_MATCH} />
+      </Section>
+
+      <Section title="CreateMatchFAB (Botón flotante '+')">
+        <View style={{ height: 80, justifyContent: 'center', alignItems: 'center' }}>
+          <CreateMatchFAB onPress={() => {}} />
+        </View>
       </Section>
     </>
   );

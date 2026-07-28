@@ -1,23 +1,35 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { fetchMatches, fetchMatch, createMatch, type CreateMatchInput } from '../api/matches.api';
+import { useState, useCallback } from 'react';
+import {
+  MOCK_SCHEDULED_MATCHES,
+  MOCK_UPCOMING_MATCHES,
+  MOCK_RECRUITING_MATCHES,
+} from '../mock/matches.mock';
 
-const keys = {
-  all: ['matches'] as const,
-  detail: (id: string) => ['matches', id] as const,
-};
-
+/**
+ * Hook de lógica para la pantalla de Partidos (Jugador).
+ * Maneja el estado de disponibilidad y expone la información de partidos mock.
+ */
 export function useMatches() {
-  return useQuery({ queryKey: keys.all, queryFn: fetchMatches });
+  const [available, setAvailable] = useState(true);
+  const [scheduledMatches] = useState(MOCK_SCHEDULED_MATCHES);
+  const [upcomingMatches] = useState(MOCK_UPCOMING_MATCHES);
+  const [recruitingMatches] = useState(MOCK_RECRUITING_MATCHES);
+  const [isLoading] = useState(false);
+  const [isError] = useState(false);
+
+  const toggleAvailability = useCallback((val: boolean) => {
+    setAvailable(val);
+  }, []);
+
+  return {
+    available,
+    toggleAvailability,
+    scheduledMatches,
+    upcomingMatches,
+    recruitingMatches,
+    isLoading,
+    isError,
+  };
 }
 
-export function useMatch(id: string) {
-  return useQuery({ queryKey: keys.detail(id), queryFn: () => fetchMatch(id), enabled: !!id });
-}
-
-export function useCreateMatch() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (input: CreateMatchInput) => createMatch(input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.all }),
-  });
-}
+export default useMatches;
