@@ -51,6 +51,11 @@ import {
   BackButton,
   SearchHeader,
   type BottomTab,
+  // home
+  DateSelector,
+  NewsCardCompact,
+  NewsSection,
+  MatchSection,
 } from '@/components';
 import { DS_ICONS } from '@/components/ui/dsIcons';
 import { BRAND_LOGOS } from '@/components/brand/brandLogos';
@@ -104,6 +109,7 @@ export default function DsScreen() {
           {tab === 2 && <ComponentsTab />}
           {tab === 3 && <CompositesTab />}
           {tab === 4 && <NavigationTab />}
+          {tab === 5 && <HomeComponentsTab />}
         </ScrollView>
       </Screen>
     </View>
@@ -617,6 +623,70 @@ function NavigationTab() {
             <SearchHeader placeholder="Buscar partidos, equipos o jugadores..." />
           </Card>
         </Specimen>
+      </Section>
+    </>
+  );
+}
+
+/* ======================================================== Componentes Home == */
+
+const MOCK_DS_DATES = [
+  { id: '1', label: 'EN VIVO', subtitle: '', badge: 'live' },
+  { id: '2', label: 'HOY', subtitle: '16/01' },
+  { id: '3', label: 'SÁB', subtitle: '17/01' },
+  { id: '4', label: 'DOM', subtitle: '18/01' },
+];
+
+const MOCK_DS_NEWS = [
+  {
+    id: 'n1',
+    icon: 'ball-football' as const,
+    title: 'Torneo de Verano 2026',
+    subtitle: 'Hace 2h - SoccerMatch',
+  },
+];
+
+const MOCK_DS_MATCHES = [
+  {
+    id: 'm1',
+    home: { name: 'U. de Chile' },
+    away: { name: 'Colo-Colo' },
+    scoreHome: 2,
+    scoreAway: 1,
+    subtitle: 'LIGA LOCAL - 19:30',
+    state: 'live' as const,
+  },
+];
+
+function HomeComponentsTab() {
+  const [selectedDate, setSelectedDate] = useState('2');
+
+  return (
+    <>
+      <Section title="DateSelector">
+        <Specimen label="Selector horizontal de fechas">
+          <DateSelector
+            dates={MOCK_DS_DATES}
+            selected={selectedDate}
+            onSelect={setSelectedDate}
+          />
+        </Specimen>
+      </Section>
+
+      <Section title="NewsCardCompact">
+        <NewsCardCompact
+          icon="ball-football"
+          title="Torneo de Verano 2026"
+          subtitle="Hace 2h - SoccerMatch"
+        />
+      </Section>
+
+      <Section title="NewsSection">
+        <NewsSection title="Noticias" items={MOCK_DS_NEWS} />
+      </Section>
+
+      <Section title="MatchSection">
+        <MatchSection title="Partidos de hoy" matches={MOCK_DS_MATCHES} />
       </Section>
     </>
   );
