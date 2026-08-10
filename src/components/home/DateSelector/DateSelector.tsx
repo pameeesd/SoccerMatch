@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, ScrollView, View, Pressable } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { theme } from '@/theme';
-import type { DateSelectorProps, DateItem } from './types';
+import type { DateSelectorProps } from './types';
 
 /**
  * DateSelector — Selector horizontal de fechas reutilizable con soporte para badges y estado activo.

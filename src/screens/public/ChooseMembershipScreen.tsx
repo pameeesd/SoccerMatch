@@ -9,16 +9,21 @@ import { Text } from '@/components/ui/Text';
 import { Button } from '@/components/ui/Button';
 
 import { MembershipList } from '@/components/membership/MembershipList';
-import { useMembership } from '@/features/membership/hooks/useMembership';
+import { useMembership } from '@/features/membership';
 import { theme } from '@/theme';
 
 export function ChooseMembershipScreen() {
   const router = useRouter();
-  const { plans, selectedPlanId, selectPlan, continueAsGuest, join } = useMembership();
+  const { plans, selectedPlanId, selectPlan } = useMembership();
+
+  const handleContinue = () => {
+    // Al elegir un plan (incluido Invitado), redirigir al registro Sign Up
+    router.push('/(public)/register' as any);
+  };
 
   return (
     <Screen scroll={false}>
-      <TopAppBar showBack onBackPress={() => router.back()} />
+      <TopAppBar leftAction="back" rightActions={[]} onBackPress={() => router.back()} />
 
       <ScrollView
         style={styles.scroll}
@@ -36,29 +41,21 @@ export function ChooseMembershipScreen() {
             </Text>
           </View>
 
-          {/* Lista de Planes */}
+          {/* Lista de 5 Planes (Jugador, Entrenador, Sede, Organización, Invitado) */}
           <MembershipList
             plans={plans}
             selectedId={selectedPlanId}
             onSelect={selectPlan}
           />
 
-          {/* Botones de Acción */}
+          {/* Único Botón de Acción */}
           <View style={styles.actions}>
             <Button
               label="Unirme"
               variant="primary"
               size="lg"
-              onPress={join}
+              onPress={handleContinue}
               style={styles.joinButton}
-            />
-
-            <Button
-              label="Continuar como invitado"
-              variant="secondary"
-              size="lg"
-              onPress={continueAsGuest}
-              style={styles.guestButton}
             />
           </View>
         </PageContainer>
@@ -86,14 +83,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   actions: {
-    gap: theme.spacing[3],
     marginTop: theme.spacing[4],
   },
   joinButton: {
     backgroundColor: theme.colors.brand.primary,
-    borderRadius: theme.radius.pill,
-  },
-  guestButton: {
     borderRadius: theme.radius.pill,
   },
 });

@@ -12,31 +12,32 @@ export function useMembership() {
     setSelectedPlanId(id);
   }, []);
 
-  const continueAsGuest = useCallback(() => {
-    // Configurar sesión temporal como invitado
-    useSessionStore.getState().clear();
-    router.replace('/(guest)/home' as any);
-  }, [router]);
-
   const join = useCallback(() => {
-    // Redirigir según el plan seleccionado
-    const selectedRole = selectedPlanId === 'player' ? 'jugador' : 'invitado';
+    const isGuestRole = selectedPlanId === 'guest';
+    const selectedRole = isGuestRole ? 'invitado' : 'jugador';
+
     useSessionStore.getState().setSession({
-      token: 'demo-token',
+      token: `demo-token-${selectedPlanId}`,
       user: {
-        id: 'user-1',
+        id: `user-${selectedPlanId}`,
         displayName: 'Pamela Salas',
         email: 'pamela@soccermatch.com',
       },
       role: selectedRole as any,
     });
 
-    if (selectedPlanId === 'player') {
-      router.replace('/(player)/home' as any);
-    } else {
+    if (isGuestRole) {
       router.replace('/(guest)/home' as any);
+    } else {
+      router.replace('/(player)/home' as any);
     }
   }, [selectedPlanId, router]);
+
+  const continueAsGuest = useCallback(() => {
+    // Para retrocompatibilidad
+    setSelectedPlanId('guest');
+    join();
+  }, [join]);
 
   return {
     plans,

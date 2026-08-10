@@ -17,6 +17,7 @@ export default function PlayerLayout() {
       screenOptions={{
         ...options,
         tabBarStyle: { display: 'none' },
+        sceneStyle: { backgroundColor: 'transparent' },
       }}
     >
       <Tabs.Screen name="home" options={{ title: 'Inicio' }} />

@@ -15,6 +15,7 @@ export interface StatCardProps {
 
 /**
  * StatCard — Tarjeta individual de estadística (PRO Nivel, #13 Ranking, 13 Goles, 23 Partidos).
+ * Diseñada para ajustarse en una fila de 4 columnas sin que el texto de la etiqueta se rompa.
  */
 export function StatCard({ value, label, prefix, icon, accent }: StatCardProps) {
   const isGreenValue = accent === 'primary' || accent === 'success' || value === 'PRO';
@@ -30,13 +31,19 @@ export function StatCard({ value, label, prefix, icon, accent }: StatCardProps) 
         <Text
           variant="headline.lg"
           style={[styles.valueText, isGreenValue && styles.greenText]}
+          numberOfLines={1}
         >
           {value}
         </Text>
       </View>
 
       <View style={styles.labelRow}>
-        <Text variant="label.xs" color="muted" style={styles.labelText}>
+        <Text
+          variant="label.xs"
+          color="muted"
+          style={styles.labelText}
+          numberOfLines={1}
+        >
           {label}
         </Text>
         {icon ? <Icon name={icon} size="xs" color={theme.colors.text.muted} /> : null}
@@ -48,12 +55,15 @@ export function StatCard({ value, label, prefix, icon, accent }: StatCardProps) 
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    padding: theme.spacing[3],
+    paddingVertical: theme.spacing[3],
+    paddingHorizontal: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.bg.surface,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
     borderRadius: theme.radius.lg,
-    minWidth: 72,
+    minWidth: 68,
     gap: 4,
   },
   valueRow: {
@@ -63,14 +73,14 @@ const styles = StyleSheet.create({
   prefixText: {
     color: theme.colors.brand.primary,
     fontWeight: '700',
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
   },
   valueText: {
     color: theme.colors.text.primary,
     fontWeight: '700',
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
   },
   greenText: {
     color: theme.colors.brand.primary,
@@ -78,11 +88,14 @@ const styles = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    justifyContent: 'center',
+    gap: 2,
   },
   labelText: {
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 10,
+    lineHeight: 12,
+    letterSpacing: 0.2,
+    textTransform: 'uppercase',
   },
 });
 

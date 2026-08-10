@@ -11,7 +11,7 @@ import { DateSelector } from '@/components/home/DateSelector';
 import { MatchSection } from '@/components/home/MatchSection';
 import { NewsSection } from '@/components/home/NewsSection';
 
-import { useHome } from '@/features/home/hooks/useHome';
+import { useHome } from '@/features/home';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
 import type { UserMode } from '@/shared/types/capabilities';
@@ -38,8 +38,10 @@ export function HomeScreen({ mode = 'player' }: HomeScreenProps) {
 
   return (
     <Screen scroll={false}>
-      {/* 1. Header según el modo */}
-      <TopAppBar variant={isGuest ? 'guest' : 'player'} />
+      <TopAppBar
+        leftAction="logo"
+        rightActions={isGuest ? ['notification'] : ['chat', 'notification']}
+      />
 
       {/* 2. Área desplazable con scroll independiente */}
       <ScrollView

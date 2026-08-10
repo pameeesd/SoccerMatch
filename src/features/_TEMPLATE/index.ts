@@ -17,5 +17,6 @@
 export * from './types';
 export * from './hooks';
 export * from './api';
-export * from './components';
-export * from './screens';
+// export * from './components'; // Descomentar al añadir componentes propios a la plantilla
+// export * from './screens';    // Descomentar al añadir pantallas propias a la plantilla
+

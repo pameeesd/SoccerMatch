@@ -7,7 +7,7 @@ import { theme } from '@/theme';
 
 export interface MatchSectionProps {
   title: string;
-  matches: Array<React.ComponentProps<typeof MatchCard>['data']>;
+  matches: React.ComponentProps<typeof MatchCard>['data'][];
   onMatchPress?: (matchId: string) => void;
   onSeeAllPress?: () => void;
 }

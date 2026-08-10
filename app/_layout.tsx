@@ -11,6 +11,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { Montserrat_600SemiBold, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 import { Oswald_500Medium, Oswald_600SemiBold, Oswald_700Bold } from '@expo-google-fonts/oswald';
+import { ThemeProvider, DarkTheme } from '@react-navigation/native';
 
 import { AppProviders, ErrorBoundary } from '@/providers';
 import { FondoHero } from '@/components/layout';
@@ -51,27 +52,29 @@ function RootNavigator() {
   if (!ready) return null;
 
   return (
-    <FondoHero>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          // fondo transparente para que el FondoHero quede visible bajo cada pantalla
-          contentStyle: { backgroundColor: 'transparent' },
-          animation: 'fade',
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="splash" />
-        <Stack.Screen name="(public)" />
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(player)" />
-        <Stack.Screen name="(coach)" />
-        <Stack.Screen name="(venue)" />
-        <Stack.Screen name="(organization)" />
-        <Stack.Screen name="ds" />
-      </Stack>
-    </FondoHero>
+    <ThemeProvider value={DarkTheme}>
+      <FondoHero>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            // fondo transparente para que el FondoHero quede visible bajo cada pantalla
+            contentStyle: { backgroundColor: 'transparent' },
+            animation: 'fade',
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="splash" />
+          <Stack.Screen name="(public)" />
+          <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(player)" />
+          <Stack.Screen name="(coach)" />
+          <Stack.Screen name="(venue)" />
+          <Stack.Screen name="(organization)" />
+          <Stack.Screen name="ds" />
+        </Stack>
+      </FondoHero>
+    </ThemeProvider>
   );
 }
 

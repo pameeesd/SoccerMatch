@@ -14,7 +14,7 @@ import { GoalScorerCard } from '@/components/match/results/GoalScorerCard';
 import { RewardCard } from '@/components/match/results/RewardCard';
 import { MVPCard } from '@/components/match/results/MVPCard';
 
-import { useMatchLifecycle } from '@/features/match-lifecycle/hooks/useMatchLifecycle';
+import { useMatchLifecycle } from '@/features/match-lifecycle';
 import { theme } from '@/theme';
 
 /**

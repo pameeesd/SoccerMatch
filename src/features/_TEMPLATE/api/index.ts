@@ -3,6 +3,7 @@
  * No pongas lógica de React aquí. Mantén las firmas estables: primero
  * devuelve mock y luego cambia el cuerpo por la llamada real sin tocar hooks.
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { api } from '@/lib/api';
 import type { Example } from '../types';
 

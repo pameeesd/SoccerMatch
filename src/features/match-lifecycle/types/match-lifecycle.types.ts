@@ -38,12 +38,12 @@ export interface MatchResultData {
     goalsCount: number;
     avatar?: string;
   };
-  rewards: Array<{
+  rewards: {
     id: string;
     emoji: string;
     title: string;
     valueText: string;
-  }>;
+  }[];
   mvp: {
     playerName: string;
     statsSummary: string;

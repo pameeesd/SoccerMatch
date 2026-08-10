@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { api } from '@/lib/api';
 import type { Match } from '../types';
 

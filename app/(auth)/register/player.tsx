@@ -5,7 +5,7 @@ import { Screen, LogoSoccerMatch } from '@/components/layout';
 import { Button, Input, Text, Chip, Checkbox } from '@/components/ui';
 import { theme } from '@/theme';
 import { AUTH_ROUTES } from '@/navigation';
-import { authRepository } from '@/features/auth/api/auth.api';
+import { authRepository } from '@/features/auth';
 import { useSessionStore } from '@/stores/session.store';
 import { roleToRoute } from '@/navigation/roleToRoute';
 import type { Role } from '@/types';

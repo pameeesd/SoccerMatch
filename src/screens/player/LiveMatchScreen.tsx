@@ -12,7 +12,7 @@ import { LiveScoreboard } from '@/components/match/live/LiveScoreboard';
 import { LiveActionBar } from '@/components/match/live/LiveActionBar';
 import { MatchTimeline } from '@/components/match/live/MatchTimeline';
 
-import { useMatchLifecycle } from '@/features/match-lifecycle/hooks/useMatchLifecycle';
+import { useMatchLifecycle } from '@/features/match-lifecycle';
 import { theme } from '@/theme';
 
 /**

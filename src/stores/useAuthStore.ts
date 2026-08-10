@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import { setAuthToken } from '@/lib/apiClient';
 
-export type SessionUser = { id: string; name: string; role: 'player' | 'coach' | 'venue' | 'organization' };
+export type SessionUser = {
+  id: string;
+  name: string;
+  role: 'player' | 'coach' | 'venue' | 'organization' | 'guest';
+};
 
 type AuthState = {
   user: SessionUser | null;

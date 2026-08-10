@@ -1,5 +1,6 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, View, LayoutChangeEvent } from 'react-native';
+import { LineChart } from 'react-native-chart-kit';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { Icon } from '@/components/ui/Icon';
@@ -7,8 +8,9 @@ import { theme } from '@/theme';
 
 export interface PerformancePoint {
   label: string;
-  personal: number;
-  team: number;
+  value?: number;
+  personal?: number;
+  team?: number;
 }
 
 export interface PerformanceChartCardProps {
@@ -18,110 +20,118 @@ export interface PerformanceChartCardProps {
   points?: PerformancePoint[];
 }
 
+const DEFAULT_POINTS: PerformancePoint[] = [
+  { label: 'P1', value: 3 },
+  { label: 'P2', value: 5 },
+  { label: 'P3', value: 3 },
+  { label: 'P4', value: 5 },
+  { label: 'P5', value: 8 },
+  { label: 'P6', value: 3 },
+  { label: 'P7', value: 3 },
+  { label: 'P8', value: 3 },
+  { label: 'P9', value: 5 },
+];
+
 /**
- * PerformanceChartCard — Tarjeta de gráfico de evolución de rendimiento (Personal vs Equipo).
- * Renderiza los controles de año/mes, curvas de nivel y leyenda.
+ * PerformanceChartCard (Sprint 6.3) — Reconstrucción limpia 1:1 con Figma.
+ * Sin hacks de margen, restas manuales ni compensaciones. El contenedor `chartContainer`
+ * mide el ancho útil real mediante `onLayout` y renderiza el gráfico en su espacio nativo.
  */
 export function PerformanceChartCard({
-  title = 'Evolución',
-  year = 2025,
+  title = 'Victoria vs Derrota',
   month = 'Enero',
+  points = DEFAULT_POINTS,
 }: PerformanceChartCardProps) {
+  const [chartWidth, setChartWidth] = useState<number>(0);
+
+  const handleChartLayout = (event: LayoutChangeEvent) => {
+    const { width } = event.nativeEvent.layout;
+    if (width > 0 && width !== chartWidth) {
+      setChartWidth(width);
+    }
+  };
+
+  const chartData = {
+    labels: points.map((p) => p.label),
+    datasets: [
+      {
+        data: points.map((p) => p.value ?? p.personal ?? 0),
+        color: () => '#00D46A',
+        strokeWidth: 2.5,
+      },
+    ],
+  };
+
   return (
     <Card level="surface" style={styles.card}>
-      {/* Header del gráfico */}
+      {/* 1. Header: Título y Controles */}
       <View style={styles.header}>
         <Text variant="body.mdStrong" style={styles.title}>
           {title}
         </Text>
 
         <View style={styles.controls}>
-          <View style={styles.yearSelector}>
+          <View style={styles.monthSelector}>
             <Icon name="chevron-left" size="xs" color={theme.colors.text.muted} />
             <Text variant="body.sm" color="muted">
-              {year}
+              {month}
             </Text>
             <Icon name="chevron-right" size="xs" color={theme.colors.text.muted} />
           </View>
 
-          <View style={styles.monthSelector}>
+          <View style={styles.filterDropdown}>
             <Text variant="body.sm" color="muted">
-              {month}
+              Libre
             </Text>
             <Icon name="chevron-down" size="xs" color={theme.colors.text.muted} />
           </View>
         </View>
       </View>
 
-      {/* Visual del Gráfico (Representación de Curva con Líneas de Grilla) */}
-      <View style={styles.chartContainer}>
-        {/* Guías Y */}
-        <View style={styles.gridLines}>
-          <View style={styles.gridRow}>
-            <Text variant="label.xs" color="muted" style={styles.gridLabel}>
-              10
-            </Text>
-            <View style={styles.gridLine} />
-          </View>
-          <View style={styles.gridRow}>
-            <Text variant="label.xs" color="muted" style={styles.gridLabel}>
-              7.5
-            </Text>
-            <View style={styles.gridLine} />
-          </View>
-          <View style={styles.gridRow}>
-            <Text variant="label.xs" color="muted" style={styles.gridLabel}>
-              5
-            </Text>
-            <View style={styles.gridLine} />
-          </View>
-          <View style={styles.gridRow}>
-            <Text variant="label.xs" color="muted" style={styles.gridLabel}>
-              2.5
-            </Text>
-            <View style={styles.gridLine} />
-          </View>
-        </View>
-
-        {/* Punto Pico Promedio (8.0) */}
-        <View style={styles.peakBadge}>
-          <Text variant="label.xs" style={styles.peakText}>
-            8.0
-          </Text>
-        </View>
-        <View style={styles.peakPoint} />
-        <View style={styles.peakDashedLine} />
-
-        {/* Simulación Visual de Curvas de Rendimiento */}
-        <View style={styles.curveContainer}>
-          {/* Curva Personal (Verde) */}
-          <View style={styles.personalCurveTrack}>
-            <View style={[styles.curveWave, styles.greenWave1]} />
-            <View style={[styles.curveWave, styles.greenWave2]} />
-          </View>
-
-          {/* Curva Equipo (Punteada Blanco) */}
-          <View style={styles.teamCurveTrack}>
-            <View style={[styles.curveWave, styles.whiteWave1]} />
-          </View>
-        </View>
+      {/* 2. Área del Gráfico: Medida nativamente por Flexbox sin restas manuales */}
+      <View style={styles.chartContainer} onLayout={handleChartLayout}>
+        {chartWidth > 0 && (
+          <LineChart
+            data={chartData}
+            width={chartWidth}
+            height={140}
+            withDots={true}
+            withInnerLines={true}
+            withOuterLines={false}
+            withVerticalLines={true}
+            withHorizontalLines={false}
+            withVerticalLabels={false}
+            withHorizontalLabels={false}
+            getDotColor={() => '#FFFFFF'}
+            chartConfig={{
+              backgroundColor: 'transparent',
+              backgroundGradientFrom: 'transparent',
+              backgroundGradientTo: 'transparent',
+              backgroundGradientFromOpacity: 0,
+              backgroundGradientToOpacity: 0,
+              color: (opacity = 1) => `rgba(255, 255, 255, ${opacity * 0.15})`,
+              labelColor: () => 'transparent',
+              strokeWidth: 2.5,
+              propsForDots: {
+                r: '4',
+                strokeWidth: '1.5',
+                stroke: '#00D46A',
+              },
+              propsForBackgroundLines: {
+                stroke: 'rgba(255, 255, 255, 0.12)',
+                strokeDasharray: '',
+              },
+            }}
+          />
+        )}
       </View>
 
-      {/* Leyenda */}
+      {/* 3. Leyenda: Centrada al pie */}
       <View style={styles.legend}>
-        <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: theme.colors.brand.primary }]} />
-          <Text variant="body.sm" color="muted">
-            Personal
-          </Text>
-        </View>
-
-        <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: theme.colors.text.primary }]} />
-          <Text variant="body.sm" color="muted">
-            Equipo
-          </Text>
-        </View>
+        <View style={styles.legendDot} />
+        <Text variant="label.xs" color="muted" style={styles.legendText}>
+          Últimos partidos
+        </Text>
       </View>
     </Card>
   );
@@ -130,9 +140,11 @@ export function PerformanceChartCard({
 const styles = StyleSheet.create({
   card: {
     padding: theme.spacing[4],
-    backgroundColor: theme.colors.bg.surface,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
     borderRadius: theme.radius.lg,
-    marginBottom: theme.spacing[4],
+    marginVertical: theme.spacing[2],
   },
   header: {
     flexDirection: 'row',
@@ -142,143 +154,43 @@ const styles = StyleSheet.create({
   },
   title: {
     color: theme.colors.text.primary,
+    fontWeight: '700',
+    fontSize: 13,
   },
   controls: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[3],
   },
-  yearSelector: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
   monthSelector: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
-  chartContainer: {
-    height: 120,
-    position: 'relative',
-    marginVertical: theme.spacing[2],
-    justifyContent: 'center',
-  },
-  gridLines: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'space-between',
-  },
-  gridRow: {
+  filterDropdown: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.spacing[2],
+    gap: 4,
   },
-  gridLabel: {
-    width: 24,
-    fontSize: 9,
-  },
-  gridLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: theme.colors.border.subtle,
-  },
-  peakBadge: {
-    position: 'absolute',
-    top: 14,
-    left: '52%',
-    backgroundColor: theme.colors.brand.primary,
-    borderRadius: theme.radius.pill,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    zIndex: 10,
-  },
-  peakText: {
-    color: theme.colors.text.inverse,
-    fontSize: 9,
-    fontWeight: '700',
-  },
-  peakPoint: {
-    position: 'absolute',
-    top: 32,
-    left: '55%',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 2,
-    borderColor: theme.colors.brand.primary,
-    zIndex: 10,
-  },
-  peakDashedLine: {
-    position: 'absolute',
-    top: 40,
-    bottom: 0,
-    left: '56%',
-    width: 1,
-    borderStyle: 'dashed',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-  },
-  curveContainer: {
-    ...StyleSheet.absoluteFillObject,
-    left: 32,
-    justifyContent: 'center',
-  },
-  personalCurveTrack: {
-    height: 60,
+  chartContainer: {
     width: '100%',
-    position: 'relative',
-  },
-  teamCurveTrack: {
-    height: 60,
-    width: '100%',
-    position: 'absolute',
-    top: 10,
-  },
-  curveWave: {
-    position: 'absolute',
-    width: '100%',
-    height: 48,
-    borderRadius: theme.radius.lg,
-  },
-  greenWave1: {
-    borderTopWidth: 3,
-    borderColor: theme.colors.brand.primary,
-    top: 10,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 40,
-  },
-  greenWave2: {
-    borderBottomWidth: 3,
-    borderColor: theme.colors.brand.primary,
-    top: 20,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 30,
-  },
-  whiteWave1: {
-    borderTopWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
-    borderStyle: 'dashed',
-    top: 25,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 20,
+    marginVertical: theme.spacing[1],
   },
   legend: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: theme.spacing[5],
+    gap: 6,
     marginTop: theme.spacing[2],
   },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing[2],
+  legendDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#FFFFFF',
   },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+  legendText: {
+    fontSize: 11,
   },
 });
 

@@ -14,7 +14,7 @@ import { SportModeSelector } from '@/components/match/creation/SportModeSelector
 import { MatchSettingRow } from '@/components/match/creation/MatchSettingRow';
 import { MatchmakingCard } from '@/components/match/creation/MatchmakingCard';
 
-import { useMatchLifecycle } from '@/features/match-lifecycle/hooks/useMatchLifecycle';
+import { useMatchLifecycle } from '@/features/match-lifecycle';
 import { theme } from '@/theme';
 
 /**

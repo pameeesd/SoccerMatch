@@ -14,7 +14,7 @@ const ROLE_EN_ES: Record<string, Role> = {
 };
 
 const DEMO_USERS: Record<string, Role> = {
-  'pamelasalas2012@gmail.com': 'jugador',
+  'jugador@soccermatch.cl': 'jugador',
   'entrenador@soccermatch.cl': 'entrenador',
   'sede@soccermatch.cl': 'sede',
   'organizacion@soccermatch.cl': 'organizacion',
@@ -70,7 +70,7 @@ export class AuthApiRepository implements AuthRepository {
         },
         role: ROLE_EN_ES[res.user.role] ?? 'jugador',
       };
-    } catch (e) {
+    } catch {
       // Demo fallback para registro en desarrollo offline
       return {
         token: 'demo-offline-new-user',
@@ -83,7 +83,7 @@ export class AuthApiRepository implements AuthRepository {
   async logout(): Promise<void> {
     try {
       await api.post('/auth/logout', {});
-    } catch (_) {
+    } catch {
       // noop for offline
     }
   }
@@ -91,7 +91,7 @@ export class AuthApiRepository implements AuthRepository {
   async forgotPassword(email: string): Promise<void> {
     try {
       await api.post('/auth/forgot-password', { email });
-    } catch (_) {
+    } catch {
       // noop for offline demo
     }
   }

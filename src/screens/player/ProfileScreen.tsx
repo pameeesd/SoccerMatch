@@ -5,7 +5,6 @@ import { useRouter } from 'expo-router';
 import { Screen } from '@/components/layout/Screen';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { TopAppBar } from '@/components/navigation/TopAppBar';
-import { AppBarAction } from '@/components/navigation/TopAppBar/AppBarAction';
 import { BottomNavigation, type BottomTab } from '@/components/navigation/BottomNavigation';
 import { SectionHeader } from '@/components/composite/SectionHeader';
 
@@ -16,7 +15,7 @@ import { RecentMatchesSection } from '@/components/profile/RecentMatchesSection'
 import { ProfileClubCard } from '@/components/profile/ProfileClubCard';
 import { FeatureLockCard } from '@/components/membership/FeatureLockCard';
 
-import { useProfile } from '@/features/profile/hooks/useProfile';
+import { useProfile } from '@/features/profile';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
 import type { UserMode } from '@/shared/types/capabilities';
@@ -45,24 +44,12 @@ export function ProfileScreen({ mode = 'player' }: ProfileScreenProps) {
     <Screen scroll={false}>
       {/* 1. Header */}
       <TopAppBar
-        showBack={isGuest}
+        leftAction={isGuest ? 'back' : 'none'}
         title="Perfil"
         onBackPress={isGuest ? () => router.back() : undefined}
-        rightActions={
-          !isGuest ? (
-            <>
-              <AppBarAction iconName="message" />
-              <AppBarAction
-                iconName="gear"
-                onPress={() => router.push('/(player)/profile/settings' as any)}
-              />
-            </>
-          ) : (
-            <AppBarAction
-              iconName="gear"
-              onPress={() => router.push('/(guest)/settings' as any)}
-            />
-          )
+        rightActions={['settings']}
+        onSettingsPress={() =>
+          router.push((isGuest ? '/(guest)/settings' : '/(player)/profile/settings') as any)
         }
       />
 

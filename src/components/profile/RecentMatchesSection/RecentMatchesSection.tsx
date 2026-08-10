@@ -6,7 +6,7 @@ import { theme } from '@/theme';
 
 export interface RecentMatchesSectionProps {
   title?: string;
-  matches: Array<React.ComponentProps<typeof MatchCard>['data']>;
+  matches: React.ComponentProps<typeof MatchCard>['data'][];
   onMatchPress?: (id: string) => void;
 }
 

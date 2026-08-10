@@ -12,7 +12,7 @@ import { Icon } from '@/components/ui/Icon';
 
 import { AvailabilityCard } from '@/components/match/AvailabilityCard';
 import { FeatureLockCard } from '@/components/membership/FeatureLockCard';
-import { useMatches } from '@/features/matches/hooks/useMatches';
+import { useMatches } from '@/features/matches';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/composite/ErrorState';
 import type { UserMode } from '@/shared/types/capabilities';
@@ -74,7 +74,7 @@ export function MatchesScreen({ mode = 'player' }: MatchesScreenProps) {
     <Screen scroll={false}>
       {/* 1. Top Bar */}
       <TopAppBar
-        showBack={isGuest}
+        leftAction={isGuest ? 'back' : 'none'}
         title="Partidos"
         onBackPress={isGuest ? () => router.back() : undefined}
         rightActions={
@@ -87,7 +87,7 @@ export function MatchesScreen({ mode = 'player' }: MatchesScreenProps) {
             >
               <Icon name="plus" size="sm" color={theme.colors.text.inverse} />
             </Pressable>
-          ) : undefined
+          ) : []
         }
       />
 

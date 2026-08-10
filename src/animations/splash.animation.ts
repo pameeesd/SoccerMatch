@@ -51,6 +51,7 @@ export function useSplashBallAnimation() {
   const rotation = useSharedValue<number>(SplashConfig.BALL_START_ROTATION);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     // eslint-disable-next-line no-console
     console.log('Ball animation started');
 
@@ -111,6 +112,7 @@ export function useSplashLogoAnimation() {
   const opacity = useSharedValue(0);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     // eslint-disable-next-line no-console
     console.log('Logo animation started');
 
@@ -134,7 +136,9 @@ export function useSplashLogoAnimation() {
  * Hook de navegación temporizada para el SplashScreen.
  */
 export function useSplashTrigger(onComplete: () => void) {
-  const handleComplete = useCallback(onComplete, [onComplete]);
+  const handleComplete = useCallback(() => {
+    onComplete();
+  }, [onComplete]);
 
   useEffect(() => {
     const timer = setTimeout(() => {

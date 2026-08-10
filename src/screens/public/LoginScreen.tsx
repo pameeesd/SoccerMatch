@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Platform, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Screen } from '@/components/layout/Screen';
@@ -8,25 +8,39 @@ import { TopAppBar } from '@/components/navigation/TopAppBar';
 import { Text } from '@/components/ui/Text';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { useSessionStore } from '@/stores/session.store';
 import { theme } from '@/theme';
 
 import LogoBall from '../../../assets/brand/logo-ball.svg';
 import LogoWordmark from '../../../assets/brand/logo-wordmark.svg';
 
+/**
+ * LoginScreen (Inicia sesión)
+ * Pantalla dedicada a la autenticación de usuarios existentes 1:1 con Figma.
+ */
 export function LoginScreen() {
   const router = useRouter();
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Redirigir a la pantalla de Elección de Plan
-    router.push('/(public)/choose-membership' as any);
+    // Iniciar sesión y dirigir directamente al home según rol sin pantalla splash intermedia
+    useSessionStore.getState().setSession({
+      token: 'demo-token-login',
+      user: {
+        id: 'user-1',
+        displayName: 'Pamela Salas',
+        email: email || 'pamela@soccermatch.com',
+      },
+      role: 'jugador',
+    });
+
+    router.replace('/(player)/home' as any);
   };
 
   return (
     <Screen scroll={false}>
-      <TopAppBar showBack onBackPress={() => router.back()} />
+      <TopAppBar leftAction="back" rightActions={[]} onBackPress={() => router.back()} />
 
       <KeyboardAvoidingView
         style={styles.flex}
@@ -38,7 +52,7 @@ export function LoginScreen() {
           showsVerticalScrollIndicator={false}
         >
           <PageContainer style={styles.container}>
-            {/* Branding Oficial de SoccerMatch (SVGs) */}
+            {/* Branding Oficial de SoccerMatch */}
             <View style={styles.logoWrap}>
               <LogoBall width={80} height={80} />
               <LogoWordmark width={140} height={32} />
@@ -47,22 +61,15 @@ export function LoginScreen() {
             {/* Títulos */}
             <View style={styles.headerText}>
               <Text variant="display.md" style={styles.title}>
-                Crea tu cuenta
+                Inicia sesión
               </Text>
               <Text variant="body.sm" color="muted">
-                Únete y arma tu equipo
+                Ingresa tus datos para continuar
               </Text>
             </View>
 
             {/* Formulario */}
             <View style={styles.form}>
-              <Input
-                label="Nombre"
-                placeholder="Ingresa tu nombre"
-                value={name}
-                onChangeText={setName}
-              />
-
               <Input
                 label="Correo electrónico"
                 placeholder="ej: hola@gmail.com"
@@ -81,19 +88,26 @@ export function LoginScreen() {
               />
             </View>
 
-            {/* Términos y Política */}
-            <Text variant="label.xs" color="muted" style={styles.disclaimer}>
-              Al registrarte aceptas los Términos y la Política de Privacidad.
-            </Text>
-
-            {/* Botón Entrar */}
+            {/* Botón Iniciar Sesión */}
             <Button
-              label="Entrar"
+              label="Iniciar sesión"
               variant="primary"
               size="lg"
               onPress={handleLogin}
               style={styles.submitButton}
             />
+
+            {/* Enlace a Registro */}
+            <View style={styles.footerRow}>
+              <Text variant="body.sm" color="muted">
+                ¿No tienes cuenta?
+              </Text>
+              <Pressable onPress={() => router.push('/(public)/choose-membership' as any)}>
+                <Text variant="body.sm" style={styles.linkText}>
+                  Regístrate
+                </Text>
+              </Pressable>
+            </View>
           </PageContainer>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -129,15 +143,21 @@ const styles = StyleSheet.create({
     gap: theme.spacing[4],
     marginTop: theme.spacing[2],
   },
-  disclaimer: {
-    fontSize: 11,
-    lineHeight: 16,
-    marginTop: theme.spacing[1],
-  },
   submitButton: {
-    marginTop: theme.spacing[4],
+    marginTop: theme.spacing[6],
     backgroundColor: theme.colors.brand.primary,
     borderRadius: theme.radius.pill,
+  },
+  footerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: theme.spacing[4],
+  },
+  linkText: {
+    color: theme.colors.brand.primary,
+    fontWeight: '700',
   },
 });
 

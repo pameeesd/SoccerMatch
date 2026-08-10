@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { MembershipCard, type MembershipCardProps } from '../MembershipCard/MembershipCard';
+import { MembershipCard } from '../MembershipCard/MembershipCard';
 import type { IconName } from '@/components/ui/Icon';
 import { theme } from '@/theme';
 

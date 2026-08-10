@@ -5,7 +5,7 @@ import { Screen, LogoSoccerMatch } from '@/components/layout';
 import { Button, Input, Text, Card } from '@/components/ui';
 import { theme } from '@/theme';
 import { AUTH_ROUTES } from '@/navigation';
-import { authRepository } from '@/features/auth/api/auth.api';
+import { authRepository } from '@/features/auth';
 
 export default function ForgotPasswordScreen() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function ForgotPasswordScreen() {
 
   const handleSubmit = async () => {
     if (!email.trim()) {
-      setError('Por favor ingresa tu correo electrónico.');
+      setError('Ingresa tu correo electrónico');
       return;
     }
     setLoading(true);
@@ -24,7 +24,7 @@ export default function ForgotPasswordScreen() {
     try {
       await authRepository.forgotPassword(email.trim());
       setSent(true);
-    } catch (e) {
+    } catch (_) {
       setError('No pudimos enviar las instrucciones. Intenta de nuevo.');
     } finally {
       setLoading(false);

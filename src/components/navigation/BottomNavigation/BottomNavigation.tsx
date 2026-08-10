@@ -4,7 +4,7 @@ import { theme } from '@/theme';
 import { BottomNavigationItem } from './BottomNavigationItem';
 import type { BottomNavigationProps, BottomTab, BottomNavigationItemProps } from './types';
 
-const TABS_CONFIG: Array<{ tab: BottomTab; label: string; iconName: BottomNavigationItemProps['iconName'] }> = [
+const TABS_CONFIG: { tab: BottomTab; label: string; iconName: BottomNavigationItemProps['iconName'] }[] = [
   { tab: 'home', label: 'Inicio', iconName: 'home' },
   { tab: 'matches', label: 'Partidos', iconName: 'soccer-field' },
   { tab: 'stats', label: 'Stats', iconName: 'chart-bar' },

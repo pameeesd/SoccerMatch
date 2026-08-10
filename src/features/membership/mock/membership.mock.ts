@@ -26,4 +26,10 @@ export const MOCK_MEMBERSHIP_PLANS: MembershipPlan[] = [
     title: 'Organización',
     description: 'Crea torneos y valida resultados',
   },
+  {
+    id: 'guest',
+    icon: 'person',
+    title: 'Invitado',
+    description: 'Explora partidos, sedes y torneos en modo consulta',
+  },
 ];

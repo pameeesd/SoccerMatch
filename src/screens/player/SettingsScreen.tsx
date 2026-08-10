@@ -13,7 +13,7 @@ import { SettingsItem } from '@/components/lists/SettingsItem';
 import { ToggleItem } from '@/components/lists/ToggleItem';
 import { DangerAction } from '@/components/lists/DangerAction';
 
-import { useSettings } from '@/features/settings/hooks/useSettings';
+import { useSettings } from '@/features/settings';
 import type { UserMode } from '@/shared/types/capabilities';
 import { theme } from '@/theme';
 
@@ -48,8 +48,9 @@ export function SettingsScreen({ mode = 'player' }: SettingsScreenProps) {
     <Screen scroll={false}>
       {/* 1. Header con botón de volver y título */}
       <TopAppBar
-        showBack
+        leftAction="back"
         title="Configuración"
+        rightActions={[]}
         onBackPress={() => router.back()}
       />
 

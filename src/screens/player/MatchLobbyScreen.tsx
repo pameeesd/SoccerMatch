@@ -11,7 +11,7 @@ import { MatchLobbyHeader } from '@/components/match/lobby/MatchLobbyHeader';
 import { PlayerRosterList } from '@/components/match/lobby/PlayerRosterList';
 import { LobbyFooterActions } from '@/components/match/lobby/LobbyFooterActions';
 
-import { useMatchLifecycle } from '@/features/match-lifecycle/hooks/useMatchLifecycle';
+import { useMatchLifecycle } from '@/features/match-lifecycle';
 import { theme } from '@/theme';
 
 /**

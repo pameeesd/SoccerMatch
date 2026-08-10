@@ -3,12 +3,13 @@ import { useSessionStore } from '@/stores/session.store';
 import { useAuthStore } from '@/stores/useAuthStore';
 import type { Role } from '@/types';
 
-/** Rol de dominio (es) -> rol del Guard (en). 'invitado' no mapea (sin sesión). */
-const ROLE_MAP: Partial<Record<Role, 'player' | 'coach' | 'venue' | 'organization'>> = {
+/** Rol de dominio (es) -> rol del Guard (en). Incluye 'invitado' -> 'guest'. */
+const ROLE_MAP: Record<Role, 'player' | 'coach' | 'venue' | 'organization' | 'guest'> = {
   jugador: 'player',
   entrenador: 'coach',
   sede: 'venue',
   organizacion: 'organization',
+  invitado: 'guest',
 };
 
 /**

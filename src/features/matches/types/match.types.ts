@@ -1,4 +1,4 @@
-import type { MatchCardData, MatchState, MatchCardVariant } from '@/components/composite/MatchCard';
+import type { MatchCardData, MatchState } from '@/components/composite/MatchCard';
 
 export type MatchStatus = MatchState;
 
